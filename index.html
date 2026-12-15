@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="theme-color" content="#07070c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>For my Queen 💙</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <!-- Subtle Royal Gold Outer Frame -->
+    <div class="royal-frame" aria-hidden="true">
+      <span class="corner corner-tl"></span>
+      <span class="corner corner-tr"></span>
+      <span class="corner corner-bl"></span>
+      <span class="corner corner-br"></span>
+    </div>
+
+    <!-- SCREEN 1: PASSWORD GATE (loads immediately, minimal footprint) -->
+    <main id="gate-screen" class="gate-screen" aria-label="Secret Garden Gate">
+      <canvas id="gate-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+      <section class="gate-card" aria-labelledby="gate-title">
+        <div class="gate-crest" aria-hidden="true">
+          <svg class="crest-svg" viewBox="0 0 80 80" fill="none">
+            <path
+              d="M27 20l6 7 7-9 7 9 6-7-3 11H30l-3-11z"
+              fill="url(#gateGold)"
+              opacity="0.95"
+            />
+            <circle cx="40" cy="49" r="17" fill="url(#gateBlueGlow)" opacity="0.35" />
+            <path
+              d="M40 34c-7.5 0-13 5-13 12 0 6.5 5.8 11 13 11s13-4.5 13-11c0-7-5.5-12-13-12z"
+              fill="url(#gateRoseOuter)"
+            />
+            <path
+              d="M40 37.5c-4.8 0-8.5 3.4-8.5 7.8 0 4.3 3.7 7.2 8.5 7.2s8.5-2.9 8.5-7.2c0-4.4-3.7-7.8-8.5-7.8z"
+              fill="url(#gateRoseInner)"
+            />
+            <path
+              d="M38.2 43c0-1.6 1.4-2.6 2.9-2.6 1.4 0 2.5.9 2.5 2.2 0 1.7-1.7 2.8-3.5 2.8"
+              stroke="#e0f2fe"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path d="M40 57v11" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="gateGold" x1="25" y1="14" x2="55" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f7e7b4" />
+                <stop offset="1" stop-color="#c59b27" />
+              </linearGradient>
+              <radialGradient id="gateBlueGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 49) rotate(90) scale(17)">
+                <stop stop-color="#60a5fa" />
+                <stop offset="1" stop-color="#07070c" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="gateRoseOuter" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 45) rotate(90) scale(13)">
+                <stop stop-color="#3b82f6" />
+                <stop offset="1" stop-color="#0f286e" />
+              </radialGradient>
+              <radialGradient id="gateRoseInner" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 44) rotate(90) scale(9)">
+                <stop stop-color="#93c5fd" />
+                <stop offset="1" stop-color="#1d4ed8" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p id="gate-eyebrow" class="gate-eyebrow">A Private Royal Garden</p>
+        <h1 id="gate-title" class="gate-title shimmer-gold">For my Queen.</h1>
+        <p id="gate-subtitle" class="gate-subtitle">Enter our date.</p>
+
+        <form id="gate-form" class="gate-form" novalidate>
+          <div class="input-wrap">
+            <input
+              id="gate-input"
+              class="gate-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="16"
+              placeholder="DDMMYYYY"
+              aria-label="Enter our special date password"
+              aria-describedby="gate-hint"
+              required
+            />
+            <button
+              id="gate-toggle-vis"
+              class="vis-btn"
+              type="button"
+              aria-label="Show password digits"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="gate-submit" class="royal-btn" type="submit">
+            <span>Unlock the Garden</span>
+          </button>
+        </form>
+
+        <p id="gate-hint" class="gate-hint" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: THE GARDEN (hidden until unlocked, modules lazy-loaded) -->
+    <div id="garden-app" class="garden-app" hidden>
+      <section class="hero-stage" aria-label="Arushi's Blue Garden">
+        <!-- Top Royal HUD -->
+        <header class="garden-hud">
+          <div id="lang-counter" class="lang-counter" aria-live="polite">
+            <span class="counter-dot" aria-hidden="true"></span>
+            <span id="lang-counter-text">I love you, Arushi, in <strong id="lang-count-num">0</strong> languages</span>
+          </div>
+
+          <div class="hud-actions">
+            <button
+              id="music-btn"
+              class="icon-pill-btn"
+              type="button"
+              aria-label="Tap to hear music"
+              aria-pressed="false"
+            >
+              <span class="music-icon" aria-hidden="true">♪</span>
+              <span class="music-label" data-compact="true">Music</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dedicated Bouquet Visual Stage (keeps flowers un-obscured on all viewports) -->
+        <div class="bouquet-stage">
+          <canvas id="garden-canvas" class="garden-canvas" aria-label="Animated blue roses and lilies made of love messages"></canvas>
+
+          <!-- Intro Line -->
+          <div id="intro-overlay" class="intro-overlay" aria-live="polite">
+            <p id="intro-text" class="intro-text shimmer-gold"></p>
+          </div>
+
+          <!-- Royal Crown Finale Mark (tap 3x for secret message) -->
+          <button
+            id="royal-crown-btn"
+            class="royal-crown-btn"
+            type="button"
+            aria-label="Royal crown above the bouquet"
+            hidden
+          >
+            <svg class="crown-svg" viewBox="0 0 96 56" fill="none">
+              <path
+                d="M14 44L8 16l20 15 20-23 20 23 20-15-6 28H14z"
+                fill="url(#crownGold)"
+                stroke="#fff4cc"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <rect x="14" y="45" width="68" height="6" rx="3" fill="url(#crownGold)" />
+              <circle cx="48" cy="8" r="3.5" fill="#7dd3fc" />
+              <circle cx="8" cy="14" r="2.8" fill="#93c5fd" />
+              <circle cx="88" cy="14" r="2.8" fill="#93c5fd" />
+              <circle cx="48" cy="34" r="3.4" fill="#3b82f6" stroke="#f7e7b4" stroke-width="1" />
+              <defs>
+                <linearGradient id="crownGold" x1="8" y1="8" x2="88" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f9ecc4" />
+                  <stop offset="0.5" stop-color="#d4af37" />
+                  <stop offset="1" stop-color="#b4861c" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </button>
+
+          <!-- Floating Language Phrase Aura -->
+          <div id="floating-phrase" class="floating-phrase" aria-hidden="true">
+            <span id="floating-native" class="floating-native"></span>
+            <span id="floating-lang" class="floating-lang"></span>
+          </div>
+        </div>
+
+        <!-- Heartfelt Message & Finale Card -->
+        <article id="letter-card" class="letter-card" aria-label="Heartfelt message for Arushi" hidden>
+          <div id="letter-lines" class="letter-lines" aria-live="polite"></div>
+          <p id="letter-signature" class="letter-signature"></p>
+
+          <p id="crown-secret" class="crown-secret" hidden></p>
+
+          <div id="finale-meta" class="finale-meta" hidden>
+            <div class="days-badge" id="days-together"></div>
+            <p class="closing-line shimmer-gold" id="closing-line"></p>
+
+            <div class="artist-callout">
+              <p id="artist-message" class="artist-message"></p>
+              <div class="artist-links">
+                <a
+                  id="artist-ig-link"
+                  class="artist-link"
+                  href="https://www.instagram.com/arushiandart/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+                <a
+                  id="artist-web-link"
+                  class="artist-link"
+                  href="https://arushikharra.store/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+              </div>
+            </div>
+
+            <div class="finale-controls">
+              <button id="replay-btn" class="royal-btn royal-btn-sm" type="button">
+                Replay the garden
+              </button>
+              <button id="finale-music-btn" class="royal-btn royal-btn-ghost" type="button">
+                Tap to hear music
+              </button>
+            </div>
+            <a id="gallery-jump" class="story-jump" href="#gallery-section" hidden>
+              Her Royal Gallery ↓
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Her 7-Photo Royal Gallery (click to zoom, click again to zoom out) -->
+      <section id="gallery-section" class="story-section" aria-label="Photos of Arushi" hidden>
+        <div class="story-inner">
+          <h2 class="story-heading shimmer-gold">My Queen, My Artist</h2>
+          <p class="story-subheading">Tap any photo to zoom in, tap again to zoom out</p>
+          <div id="photo-gallery" class="photo-gallery"></div>
+        </div>
+      </section>
+
+      <!-- Click-to-zoom / Click-to-zoom-out Lightbox -->
+      <div
+        id="photo-lightbox"
+        class="photo-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Zoomed photo, click anywhere to zoom out"
+        hidden
+      >
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+        <span class="lightbox-hint">Tap anywhere to zoom out</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

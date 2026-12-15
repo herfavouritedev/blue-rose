@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#07070c"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.65"/>
+  <!-- Tiny Crown -->
+  <path d="M23 14l4 5 5-6 5 6 4-5-2 8H25l-2-8z" fill="url(#gold)"/>
+  <!-- Blue Rose -->
+  <path d="M32 54c0-7 0-12 0-16" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 45c-6-1-10-4-11-8 5 0 9 3 11 8z" fill="#1d4ed8"/>
+  <path d="M32 45c6-1 10-4 11-8-5 0-9 3-11 8z" fill="#2563eb"/>
+  <path d="M32 21c-8 0-13 5-13 12 0 6 6 10 13 10s13-4 13-10c0-7-5-12-13-12z" fill="url(#roseOuter)"/>
+  <path d="M32 23c-5 0-9 4-9 8.5 0 4.5 4 7.5 9 7.5s9-3 9-7.5C41 27 37 23 32 23z" fill="url(#roseMid)"/>
+  <path d="M32 25.5c-3 0-5.5 2-5.5 4.8 0 2.7 2.5 4.7 5.5 4.7s5.5-2 5.5-4.7c0-2.8-2.5-4.8-5.5-4.8z" fill="#93c5fd"/>
+  <path d="M30 29c0-1.4 1.2-2.2 2.5-2.2 1.2 0 2.1.8 2.1 2 0 1.4-1.4 2.4-2.8 2.4" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="gold" x1="20" y1="8" x2="46" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7e7b4"/>
+      <stop offset="1" stop-color="#c59b27"/>
+    </linearGradient>
+    <radialGradient id="roseOuter" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 30) rotate(90) scale(13)">
+      <stop stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#0f286e"/>
+    </radialGradient>
+    <radialGradient id="roseMid" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 29) rotate(90) scale(9)">
+      <stop stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </radialGradient>
+  </defs>
+</svg>

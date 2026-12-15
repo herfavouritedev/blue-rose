@@ -1,0 +1,85 @@
+import { CONFIG } from '../config.js';
+
+/**
+ * Renders Her 7-Photo Royal Gallery and click-to-zoom / click-to-zoom-out lightbox.
+ */
+export function initPhotoGallery() {
+  const section = document.getElementById('gallery-section');
+  const grid = document.getElementById('photo-gallery');
+  const jumpLink = document.getElementById('gallery-jump');
+  const lightbox = document.getElementById('photo-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  const photos = Array.isArray(CONFIG.photos) ? CONFIG.photos : [];
+  if (!section || !grid || !photos.length) return;
+
+  // Populate Artist Spotlight
+  const artistMsg = document.getElementById('artist-message');
+  const igLink = document.getElementById('artist-ig-link');
+  const webLink = document.getElementById('artist-web-link');
+  if (artistMsg) artistMsg.textContent = CONFIG.artist.message;
+  if (igLink) {
+    igLink.textContent = `Instagram ${CONFIG.artist.instagramHandle}`;
+    igLink.href = CONFIG.artist.instagramUrl;
+  }
+  if (webLink) {
+    webLink.textContent = CONFIG.artist.websiteLabel;
+    webLink.href = CONFIG.artist.websiteUrl;
+  }
+
+  let lastTriggerEl = null;
+
+  function openZoom(src, alt, triggerEl) {
+    lastTriggerEl = triggerEl;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || 'Zoomed photo of Arushi';
+    lightbox.hidden = false;
+    requestAnimationFrame(() => {
+      lightbox.classList.add('is-open');
+    });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeZoom() {
+    if (lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      lightbox.hidden = true;
+      lightboxImg.src = '';
+      lastTriggerEl?.focus?.();
+    }, 240);
+  }
+
+  // Click anywhere on the zoomed photo or backdrop to zoom back out
+  lightbox.addEventListener('click', closeZoom);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !lightbox.hidden) {
+      closeZoom();
+    }
+  });
+
+  grid.innerHTML = '';
+  photos.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'royal-photo-frame';
+    btn.setAttribute('aria-label', `Zoom photo ${idx + 1} of ${photos.length}`);
+
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = item.src;
+    img.alt = item.alt || `Arushi ${idx + 1}`;
+    img.addEventListener('error', () => {
+      btn.remove();
+    });
+
+    btn.appendChild(img);
+    btn.addEventListener('click', () => openZoom(item.src, img.alt, btn));
+    grid.appendChild(btn);
+  });
+
+  section.hidden = false;
+  if (jumpLink) jumpLink.hidden = false;
+}
