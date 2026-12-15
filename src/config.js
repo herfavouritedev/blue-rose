@@ -1,16 +1,19 @@
 /**
  * Central personal configuration for Arushi's Blue Garden.
- * Edit names, dates, messages, gallery photos, audio, or password hash here.
+ * Edit names, dates, messages, lily palette, gallery photos, audio, or password hash here.
  */
 export const CONFIG = {
   herName: 'Arushi',
-  signature: 'Forever, Kishan',
+  signature: '— Kishan',
 
   // ISO date of when it all began (YYYY-MM-DD)
   anniversaryDate: '2024-03-19',
 
   // SHA-256 hex digest of normalized password (default: "19032024", i.e. 19 March 2024).
   passwordHash: '55794be0f543e8138c175b81b680cf15d7f56e75acb2fac0ba05a762ef853b3d',
+
+  // Lily colour option: 'white' (ice-blue shaded white with golden stamens) | 'pink'
+  lilyColor: 'white',
 
   gate: {
     eyebrow: 'A Private Royal Garden',
@@ -23,11 +26,11 @@ export const CONFIG = {
 
   introLine: 'Arushi, this is for you...',
 
-  // Heartfelt letter lines (clean prose with no dashes)
+  // Heartfelt letter lines (exact intended meaning & warmth)
   heartfeltLines: [
-    'Thank you for showing me all your love, and for trusting me to be your partner.',
-    'You are so breathtakingly beautiful, Arushi, and I never want to lose you, under any sky, in any condition.',
-    'This garden was made specially for you, filled with the blue roses and pink lilies you love.',
+    'Thank you for showing me all your love and for trusting me to be your partner.',
+    'You are so beautiful, Arushi, and I never want to lose you, in any condition.',
+    'This was made specially for you, because you love blue roses and lilies.',
     'Forever yours. 💙',
   ],
 
@@ -45,7 +48,7 @@ export const CONFIG = {
     websiteUrl: 'https://arushikharra.store/',
   },
 
-  // 7 pictures placed in public/
+  // Photos placed in public/ (gracefully hides gallery if folder/images are absent)
   photos: [
     { src: './img1.jpg', alt: 'Arushi portrait 1' },
     { src: './img2.jpg', alt: 'Arushi portrait 2' },
@@ -56,8 +59,6 @@ export const CONFIG = {
     { src: './img7.jpg', alt: 'Arushi portrait 7' },
   ],
 
-  // Optional custom MP3 in public/audio/theme.mp3:
-  // Drop your file at public/audio/theme.mp3 and set customAudioPath to 'audio/theme.mp3'.
-  // Leave empty ('') to play the built-in Web Audio gentle chime & pad.
-  customAudioPath: '',
+  // User-supplied music file in public/audio/music.mp3 (plays on repeat when toggled on)
+  customAudioPath: './audio/music.mp3',
 };

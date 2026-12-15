@@ -1,9 +1,9 @@
 import { CONFIG } from '../config.js';
 
 /**
- * Gentle background music controller.
- * Plays custom MP3 if configured in CONFIG.customAudioPath, otherwise uses
- * a lightweight Web Audio warm chime & ambient pad synth (zero network calls).
+ * Background music controller.
+ * Off by default; plays public/audio/music.mp3 on repeat when toggled on,
+ * with a graceful Web Audio synth fallback if audio file fails to load.
  */
 export class MusicController {
   constructor() {
@@ -26,14 +26,18 @@ export class MusicController {
   syncButtons() {
     for (const btn of this.buttons) {
       btn.setAttribute('aria-pressed', String(this.playing));
+      btn.setAttribute(
+        'aria-label',
+        this.playing ? 'Music is on. Tap to mute music' : 'Music is off. Tap to play music'
+      );
       const label = btn.querySelector('.music-label');
       if (label) {
         const compact = label.dataset.compact === 'true';
         label.textContent = this.playing
-          ? (compact ? 'Playing' : 'Music playing')
-          : (compact ? 'Music' : 'Tap to hear music');
+          ? (compact ? 'On' : 'Music: On (Mute)')
+          : (compact ? 'Off' : 'Tap to hear music');
       } else {
-        btn.textContent = this.playing ? 'Music playing' : 'Tap to hear music';
+        btn.textContent = this.playing ? '🔊 Music: On' : '🔇 Tap to hear music';
       }
     }
   }
@@ -73,10 +77,10 @@ export class MusicController {
     if (!this.audioEl) {
       this.audioEl = new Audio(CONFIG.customAudioPath);
       this.audioEl.loop = true;
-      this.audioEl.volume = 0.45;
+      this.audioEl.preload = 'none';
+      this.audioEl.volume = 0.55;
     }
     this.audioEl.play().catch(() => {
-      // Fallback gracefully to synth if custom file missing or blocked
       this.startWebAudioSynth();
     });
   }
@@ -96,7 +100,6 @@ export class MusicController {
     }
     this.masterGain.gain.setTargetAtTime(0.18, this.ctx.currentTime, 0.6);
 
-    // Romantic Dmaj9 -> Bm7 -> Gmaj7 -> A6 progression (Hz)
     const chords = [
       [293.66, 369.99, 440.0, 554.37, 659.25],
       [246.94, 369.99, 440.0, 587.33],
@@ -111,7 +114,6 @@ export class MusicController {
       const notes = chords[step % chords.length];
       step++;
 
-      // Soft warm pad
       notes.slice(0, 3).forEach((freq) => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -126,7 +128,6 @@ export class MusicController {
         osc.stop(now + 4.0);
       });
 
-      // Gentle celesta arpeggio chimes
       notes.forEach((freq, i) => {
         const t = now + i * 0.34;
         const osc = this.ctx.createOscillator();

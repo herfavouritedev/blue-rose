@@ -1,9 +1,15 @@
 /**
- * Realistic botanical offscreen Canvas 2D sprite atlas:
- * - Velvet royal-blue roses (cupped 3/4 petals, spiral heart, green calyx & sepals, dewdrops)
- * - Pink Stargazer lilies (white-edged magenta-pink spotted petals, golden stamens, pink bud)
- * - Natural botanical green rose leaves & slender arching lily leaves
- * - Subtle translucent "I love you, Arushi" calligraphy woven into the petals
+ * Botanical offscreen Canvas 2D sprite atlas for Arushi's Blue Garden.
+ *
+ * Blue Rose (3/4 side-view florist rose):
+ * - 4 to 6 variants (3 on low tier), each pre-rendered into cached layer canvases:
+ *   calyx (hip + downward curling sepals), core (logarithmic spiral rosebud),
+ *   and 3-5 concentric cupped petal layers with scalloped rims, rolled curl
+ *   highlights, cast shadows, subtle curved love-phrase texture, and dew glints.
+ * - 5-leaflet serrated compound rose leaves in deep teal-green.
+ *
+ * Lilies:
+ * - White lilies with ice-blue shading & golden stamens (default), or pink Stargazer.
  */
 
 const FONT_STACK =
@@ -16,257 +22,467 @@ function createCanvas(w, h) {
   return c;
 }
 
+function seededRand(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
 /**
- * Weaves delicate, semi-translucent love phrases along the grain of a clipped petal.
+ * Pre-renders ONE shared curved calligraphy overlay once per atlas so
+ * stamping text inside 100+ petals costs 1 drawImage() instead of 1,500 fillText() calls.
  */
-function weaveSubtleCalligraphy(ctx, w, h, languages, { color, alpha = 0.28, rowStep = 9, tilt = -0.08 }) {
-  let langIdx = Math.floor(Math.random() * languages.length);
-  ctx.save();
+function buildSharedCalligraphyOverlay(languages, scale, color = '#d8efff', alpha = 0.16) {
+  const w = 150;
+  const h = 150;
+  const c = createCanvas(w * scale, h * scale);
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
 
-  for (let y = rowStep * 0.6; y < h; y += rowStep) {
-    let x = -14 + ((Math.round(y) * 17) % 22);
-    let count = 0;
-    while (x < w + 20 && count < 18) {
-      const entry = languages[langIdx % languages.length];
-      langIdx++;
-      count++;
-      const size = 6.2 + ((count + Math.round(y)) % 4) * 0.7;
+  const sampleStep = Math.max(1, Math.floor(languages.length / 36));
+  let idx = 0;
+  for (let y = 8; y < h; y += 11) {
+    const ratio = 1 - y / h;
+    let x = -8 + ((y * 7) % 16);
+    let safety = 0;
+    while (x < w + 10 && safety < 8) {
+      const entry = languages[idx % languages.length];
+      idx += sampleStep;
+      safety++;
+      const phrase = entry.text;
+      const nx = x / w - 0.5;
+      const dy = Math.sin(nx * Math.PI) * -4.5;
+      const slope = Math.cos(nx * Math.PI) * -0.14;
+
       ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(tilt + (((count % 5) - 2) * 0.035));
-      ctx.font = `600 ${size.toFixed(1)}px ${FONT_STACK}`;
+      ctx.translate(x, y + dy);
+      ctx.rotate(slope);
+      ctx.font = `600 ${(5.5 + ratio * 1.3).toFixed(1)}px ${FONT_STACK}`;
       ctx.fillStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.fillText(entry.text, 0, 0);
-      const mw = ctx.measureText(entry.text).width;
+      ctx.globalAlpha = alpha * (0.55 + ratio * 0.75);
+      ctx.fillText(phrase, 0, 0);
+      const mw = ctx.measureText(phrase).width;
       ctx.restore();
       x += Math.max(26, mw + 6);
     }
   }
-  ctx.restore();
-}
-
-function drawDewdrops(ctx, drops) {
-  for (const [x, y, r] of drops) {
-    // Soft shadow under drop
-    ctx.fillStyle = 'rgba(2, 6, 28, 0.35)';
-    ctx.beginPath();
-    ctx.arc(x + 0.5, y + 0.8, r * 1.15, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Translucent water bead
-    const dg = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r);
-    dg.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-    dg.addColorStop(0.45, 'rgba(186, 230, 253, 0.72)');
-    dg.addColorStop(1, 'rgba(30, 64, 175, 0.15)');
-    ctx.fillStyle = dg;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-/**
- * Cupped outer/wrapping velvet blue rose petal (curved shell).
- */
-function buildRoseCupPetal(scale, languages, side = 'center') {
-  const w = Math.round(116 * scale);
-  const h = Math.round(136 * scale);
-  const c = createCanvas(w, h);
-  const ctx = c.getContext('2d');
-  ctx.scale(scale, scale);
-
-  const trace = () => {
-    ctx.beginPath();
-    if (side === 'left') {
-      ctx.moveTo(74, 128);
-      ctx.bezierCurveTo(28, 120, 12, 82, 16, 38);
-      ctx.bezierCurveTo(20, 14, 42, 8, 66, 18);
-      ctx.bezierCurveTo(88, 28, 98, 68, 86, 114);
-      ctx.quadraticCurveTo(81, 125, 74, 128);
-    } else if (side === 'right') {
-      ctx.moveTo(42, 128);
-      ctx.quadraticCurveTo(35, 125, 30, 114);
-      ctx.bezierCurveTo(18, 68, 28, 28, 50, 18);
-      ctx.bezierCurveTo(74, 8, 96, 14, 100, 38);
-      ctx.bezierCurveTo(104, 82, 88, 120, 42, 128);
-    } else {
-      ctx.moveTo(58, 128);
-      ctx.bezierCurveTo(18, 118, 10, 74, 18, 34);
-      ctx.bezierCurveTo(26, 10, 46, 8, 58, 14);
-      ctx.bezierCurveTo(70, 8, 90, 10, 98, 34);
-      ctx.bezierCurveTo(106, 74, 98, 118, 58, 128);
-    }
-    ctx.closePath();
-  };
-
-  ctx.save();
-  trace();
-  ctx.clip();
-
-  // Deep royal velvet cobalt-blue base
-  const grad = ctx.createLinearGradient(58, 128, 58, 10);
-  grad.addColorStop(0, '#040c38');
-  grad.addColorStop(0.35, '#0b2278');
-  grad.addColorStop(0.72, '#1442c4');
-  grad.addColorStop(0.92, '#2563eb');
-  grad.addColorStop(1, '#60a5fa');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 116, 136);
-
-  // Velvet specular highlight fold along upper curve
-  const sheen = ctx.createRadialGradient(58, 40, 8, 58, 62, 62);
-  sheen.addColorStop(0, 'rgba(147, 197, 253, 0.34)');
-  sheen.addColorStop(0.6, 'rgba(37, 99, 235, 0.1)');
-  sheen.addColorStop(1, 'rgba(3, 8, 36, 0.55)');
-  ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, 116, 136);
-
-  weaveSubtleCalligraphy(ctx, 116, 136, languages, {
-    color: '#dbeafe',
-    alpha: 0.24,
-    rowStep: 9.5,
-    tilt: side === 'left' ? -0.18 : side === 'right' ? 0.14 : -0.05,
-  });
-
-  // Dewdrops like the reference rose photo
-  drawDewdrops(ctx, [
-    [34, 42, 1.8], [46, 28, 1.4], [72, 34, 1.9], [28, 66, 1.5],
-    [82, 58, 1.7], [52, 54, 1.3], [64, 78, 1.6], [40, 88, 1.3],
-  ]);
-  ctx.restore();
-
-  // Luminous curled top rim
-  trace();
-  const rim = ctx.createLinearGradient(58, 128, 58, 10);
-  rim.addColorStop(0, 'rgba(15, 38, 115, 0.45)');
-  rim.addColorStop(0.65, 'rgba(96, 165, 250, 0.65)');
-  rim.addColorStop(1, 'rgba(219, 234, 254, 0.95)');
-  ctx.strokeStyle = rim;
-  ctx.lineWidth = 1.6;
-  ctx.stroke();
-
   return c;
 }
 
 /**
- * Tightly coiled central spiral bud of the realistic blue rose.
+ * Trace a single sculpted rose petal: narrow base, wider cupped body,
+ * subtle heart/scallop cleft at the top rim.
  */
-function buildRoseHeartBud(scale, languages) {
-  const w = Math.round(96 * scale);
-  const h = Math.round(104 * scale);
-  const c = createCanvas(w, h);
+function traceRosePetalPath(ctx, w, h, notch = 0.06, asym = 0) {
+  const halfW = w * 0.5;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  // Left base rising into broad cupped cheek
+  ctx.bezierCurveTo(-halfW * 0.45, -h * 0.16, -halfW * (1.06 + asym), -h * 0.56, -halfW * 0.74, -h * 0.88);
+  // Upper-left scalloped rim into center cleft
+  ctx.quadraticCurveTo(-halfW * 0.36, -h * 1.03, 0, -h * (1 - notch));
+  // Center cleft into upper-right rim
+  ctx.quadraticCurveTo(halfW * 0.36, -h * 1.03, halfW * 0.74, -h * 0.88);
+  // Right cheek returning to narrow claw base
+  ctx.bezierCurveTo(halfW * (1.06 - asym), -h * 0.56, halfW * 0.45, -h * 0.16, 0, 0);
+  ctx.closePath();
+}
+
+/**
+ * Paint a single realistic 3D-shaded blue rose petal at current transform.
+ */
+function paintSingleRosePetal(ctx, w, h, languages, rand, opts) {
+  const {
+    hueShift = 0,
+    curlBack = 0.18,
+    brightness = 1.0,
+    dew = false,
+    notch = 0.055,
+    asym = 0,
+  } = opts;
+
+  const deepSapphire = hueShift > 0 ? '#0d2674' : '#0b2a6f';
+  const royalBlue = hueShift > 0 ? '#2353db' : '#1f56d6';
+  const brightAzure = '#4aa3ff';
+  const iceHighlight = '#bfe6ff';
+
+  // Drop shadow underneath this petal onto lower petals
+  ctx.save();
+  traceRosePetalPath(ctx, w * 1.04, h * 1.02, notch, asym);
+  ctx.fillStyle = 'rgba(4, 9, 32, 0.48)';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  traceRosePetalPath(ctx, w, h, notch, asym);
+  ctx.clip();
+
+  // Base linear velvet shading: deep violet-sapphire throat -> royal blue -> bright azure
+  const lin = ctx.createLinearGradient(0, 0, 0, -h);
+  lin.addColorStop(0, '#071442');
+  lin.addColorStop(0.24, deepSapphire);
+  lin.addColorStop(0.62, royalBlue);
+  lin.addColorStop(0.88, brightAzure);
+  lin.addColorStop(1, iceHighlight);
+  ctx.fillStyle = lin;
+  ctx.fillRect(-w * 0.65, -h * 1.1, w * 1.3, h * 1.2);
+
+  // Radial cup depth (faint violet shadow at center base, velvet light on upper dome)
+  const rad = ctx.createRadialGradient(0, -h * 0.72, w * 0.06, 0, -h * 0.42, h * 0.72);
+  rad.addColorStop(0, `rgba(191, 230, 255, ${(0.24 * brightness).toFixed(2)})`);
+  rad.addColorStop(0.55, 'rgba(31, 86, 214, 0.08)');
+  rad.addColorStop(1, 'rgba(18, 12, 58, 0.44)');
+  ctx.fillStyle = rad;
+  ctx.fillRect(-w * 0.65, -h * 1.1, w * 1.3, h * 1.2);
+
+  // Subtle curved love phrases stamped from shared cached overlay
+  if (opts.textOverlay) {
+    ctx.drawImage(opts.textOverlay, -w * 0.5, -h, w, h);
+  }
+
+  // Rolled / curled-back upper lip highlight (creates unmistakable rose petal curl)
+  if (curlBack > 0.05) {
+    const lipH = h * curlBack;
+    const lipGrad = ctx.createLinearGradient(0, -h, 0, -h + lipH);
+    lipGrad.addColorStop(0, '#dff2ff');
+    lipGrad.addColorStop(0.45, '#72c0ff');
+    lipGrad.addColorStop(0.85, 'rgba(11, 42, 111, 0.55)');
+    lipGrad.addColorStop(1, 'rgba(11, 42, 111, 0)');
+    ctx.fillStyle = lipGrad;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.42, -h * 0.84);
+    ctx.quadraticCurveTo(0, -h * 1.04, w * 0.42, -h * 0.84);
+    ctx.quadraticCurveTo(0, -h * (0.94 - curlBack * 0.5), -w * 0.42, -h * 0.84);
+    ctx.fill();
+  }
+
+  // Optional 2 tiny dewdrops
+  if (dew) {
+    for (const [dx, dy, dr] of [
+      [-w * 0.16, -h * 0.68, 2.0],
+      [w * 0.18, -h * 0.56, 1.5],
+    ]) {
+      ctx.fillStyle = 'rgba(3, 8, 28, 0.42)';
+      ctx.beginPath();
+      ctx.arc(dx + 0.6, dy + 0.9, dr * 1.1, 0, Math.PI * 2);
+      ctx.fill();
+      const dg = ctx.createRadialGradient(dx - dr * 0.3, dy - dr * 0.3, 0, dx, dy, dr);
+      dg.addColorStop(0, '#ffffff');
+      dg.addColorStop(0.5, 'rgba(191, 230, 255, 0.78)');
+      dg.addColorStop(1, 'rgba(31, 86, 214, 0.1)');
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  // Crisp luminous rim edge
+  traceRosePetalPath(ctx, w, h, notch, asym);
+  const strokeGrad = ctx.createLinearGradient(0, 0, 0, -h);
+  strokeGrad.addColorStop(0, 'rgba(8, 20, 68, 0.65)');
+  strokeGrad.addColorStop(0.55, 'rgba(74, 163, 255, 0.68)');
+  strokeGrad.addColorStop(1, 'rgba(218, 240, 255, 0.96)');
+  ctx.strokeStyle = strokeGrad;
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+}
+
+/**
+ * Core spiral rosebud canvas: 3 tightly wrapped petals in a logarithmic spiral
+ * viewed at 3/4 angle so the spiral center is sharp even at 120px thumbnail size.
+ */
+function buildRoseSpiralCore(scale, languages, rand, hueShift, textOverlay) {
+  const size = 128;
+  const c = createCanvas(size * scale, size * scale);
   const ctx = c.getContext('2d');
   ctx.scale(scale, scale);
 
-  // Outer heart cup
+  const cx = 64;
+  const cy = 66;
+
+  // Cone base cup
   ctx.save();
+  ctx.translate(cx, cy + 20);
+  paintSingleRosePetal(ctx, 48, 52, languages, rand, { hueShift, curlBack: 0.08, brightness: 0.85, textOverlay });
+  ctx.restore();
+
+  // Deep inner indigo-violet shadow cone
+  const coneGrad = ctx.createRadialGradient(cx, cy - 12, 2, cx, cy - 4, 28);
+  coneGrad.addColorStop(0, '#040924');
+  coneGrad.addColorStop(0.45, '#120f48');
+  coneGrad.addColorStop(0.85, '#0b2a6f');
+  coneGrad.addColorStop(1, '#1f56d6');
+  ctx.fillStyle = coneGrad;
   ctx.beginPath();
-  ctx.moveTo(48, 96);
-  ctx.bezierCurveTo(18, 90, 12, 56, 20, 28);
-  ctx.bezierCurveTo(26, 10, 42, 8, 48, 12);
-  ctx.bezierCurveTo(54, 8, 70, 10, 76, 28);
-  ctx.bezierCurveTo(84, 56, 78, 90, 48, 96);
-  ctx.closePath();
-  ctx.clip();
+  ctx.ellipse(cx, cy - 4, 24, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
 
-  const grad = ctx.createLinearGradient(48, 96, 48, 10);
-  grad.addColorStop(0, '#040a2e');
-  grad.addColorStop(0.45, '#0c278a');
-  grad.addColorStop(0.85, '#1d4ed8');
-  grad.addColorStop(1, '#60a5fa');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 96, 104);
-
-  weaveSubtleCalligraphy(ctx, 96, 104, languages, {
-    color: '#e0f2fe',
-    alpha: 0.2,
-    rowStep: 8.5,
-  });
-
-  // Layered spiral inner folds (oval perspective matching 3/4 rose photo)
-  const folds = [
-    { rx: 25, ry: 17, y: 31, stroke: 'rgba(147, 197, 253, 0.85)', fill: 'rgba(10, 28, 96, 0.55)' },
-    { rx: 19, ry: 13, y: 29, stroke: 'rgba(186, 230, 253, 0.9)', fill: 'rgba(8, 22, 82, 0.65)' },
-    { rx: 13, ry: 9, y: 28, stroke: 'rgba(219, 234, 254, 0.92)', fill: 'rgba(6, 16, 64, 0.72)' },
-    { rx: 7, ry: 5, y: 27, stroke: 'rgba(239, 246, 255, 0.95)', fill: 'rgba(4, 10, 46, 0.85)' },
+  // 3 tightly furled spiral scroll petals wrapping the core (continuous rosebud vortex)
+  const scrolls = [
+    { startA: 0.35, endA: Math.PI * 1.55, r0: 2.0, r1: 9.5, depth: 16, bright: '#9ad5ff' },
+    { startA: 1.45, endA: Math.PI * 2.65, r0: 7.2, r1: 15.5, depth: 20, bright: '#bfe6ff' },
+    { startA: 2.55, endA: Math.PI * 3.85, r0: 12.2, r1: 22.0, depth: 24, bright: '#87c9ff' },
   ];
-  for (const f of folds) {
-    ctx.fillStyle = f.fill;
-    ctx.strokeStyle = f.stroke;
-    ctx.lineWidth = 1.5;
+
+  for (const sc of scrolls) {
     ctx.beginPath();
-    ctx.ellipse(48, f.y, f.rx, f.ry, 0, 0, Math.PI * 2);
+    const steps = 28;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const a = sc.startA + (sc.endA - sc.startA) * t;
+      const r = sc.r0 * Math.pow(sc.r1 / sc.r0, t);
+      const px = cx + Math.cos(a) * r;
+      const py = cy - 9 + Math.sin(a) * r * 0.52;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    for (let i = steps; i >= 0; i--) {
+      const t = i / steps;
+      const a = sc.startA + (sc.endA - sc.startA) * t;
+      const r = sc.r0 * Math.pow(sc.r1 / sc.r0, t);
+      const px = cx + Math.cos(a) * r * 0.92;
+      const py = cy - 9 + Math.sin(a) * r * 0.52 + sc.depth * (0.35 + 0.65 * Math.sin(t * Math.PI));
+      ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+
+    const sg = ctx.createLinearGradient(cx, cy - 22, cx, cy + 18);
+    sg.addColorStop(0, '#2359dc');
+    sg.addColorStop(0.45, '#0b2a6f');
+    sg.addColorStop(1, '#040924');
+    ctx.fillStyle = sg;
     ctx.fill();
+
+    // Softly shaded spiral lip (brightest along the top curve, fading into shadow)
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const a = sc.startA + (sc.endA - sc.startA) * t;
+      const r = sc.r0 * Math.pow(sc.r1 / sc.r0, t);
+      const px = cx + Math.cos(a) * r;
+      const py = cy - 9 + Math.sin(a) * r * 0.52;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = sc.bright;
+    ctx.lineWidth = 1.35;
+    ctx.lineCap = 'round';
     ctx.stroke();
   }
 
-  // Tight inner rose swirl line
-  ctx.strokeStyle = 'rgba(224, 242, 254, 0.92)';
-  ctx.lineWidth = 1.3;
+  // Deep central rosebud fold (continuous inward spiral pinch, no isolated dot/eye)
+  ctx.strokeStyle = 'rgba(191, 230, 255, 0.72)';
+  ctx.lineWidth = 1.15;
   ctx.beginPath();
-  for (let a = 0; a < Math.PI * 3.4; a += 0.16) {
-    const px = 48 + Math.cos(a) * (1.5 * a);
-    const py = 27 + Math.sin(a) * (0.95 * a);
-    if (a === 0) ctx.moveTo(px, py);
+  for (let a = 0.2; a < Math.PI * 2.3; a += 0.16) {
+    const r = 1.6 * a;
+    const px = cx + Math.cos(a + 0.8) * r;
+    const py = cy - 10 + Math.sin(a + 0.8) * r * 0.5;
+    if (a === 0.2) ctx.moveTo(px, py);
     else ctx.lineTo(px, py);
   }
   ctx.stroke();
 
-  drawDewdrops(ctx, [
-    [34, 20, 1.3], [60, 19, 1.4], [48, 42, 1.5], [27, 46, 1.3], [68, 48, 1.4],
-  ]);
-  ctx.restore();
-
   return c;
 }
 
 /**
- * Pointed green rose sepal (cradling the base of the blue rose cup).
+ * Build one concentric 3/4 cupped petal ring canvas for a rose variant.
  */
-function buildRoseSepal(scale) {
-  const w = Math.round(44 * scale);
-  const h = Math.round(78 * scale);
-  const c = createCanvas(w, h);
+function buildRoseLayerCanvas(scale, languages, rand, hueShift, spec, textOverlay) {
+  const size = 180;
+  const c = createCanvas(size * scale, size * scale);
   const ctx = c.getContext('2d');
   ctx.scale(scale, scale);
 
-  ctx.beginPath();
-  ctx.moveTo(22, 6);
-  ctx.bezierCurveTo(33, 24, 38, 48, 28, 72);
-  ctx.quadraticCurveTo(22, 76, 16, 72);
-  ctx.bezierCurveTo(6, 48, 11, 24, 22, 6);
-  ctx.closePath();
+  const cx = 90;
+  const cy = 108;
 
-  const grad = ctx.createLinearGradient(22, 74, 22, 6);
-  grad.addColorStop(0, '#133318');
-  grad.addColorStop(0.55, '#2b6631');
-  grad.addColorStop(1, '#68a85c');
-  ctx.fillStyle = grad;
-  ctx.fill();
+  // Sort back-to-front by Y position on the 3/4 ellipse so overlaps look genuinely 3D
+  const petals = spec.petals.map((p) => {
+    const jRot = (rand() - 0.5) * 0.1;
+    const jScale = 0.94 + rand() * 0.12;
+    const asym = (rand() - 0.5) * 0.12;
+    return { ...p, rot: p.rot + jRot, sc: jScale, asym };
+  });
+  petals.sort((a, b) => a.oy - b.oy);
 
-  ctx.strokeStyle = 'rgba(187, 247, 208, 0.45)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // Central rib
-  ctx.beginPath();
-  ctx.moveTo(22, 70);
-  ctx.lineTo(22, 12);
-  ctx.strokeStyle = 'rgba(163, 230, 155, 0.55)';
-  ctx.lineWidth = 1.1;
-  ctx.stroke();
+  for (const p of petals) {
+    ctx.save();
+    ctx.translate(cx + p.ox, cy + p.oy);
+    ctx.rotate(p.rot);
+    paintSingleRosePetal(ctx, p.w * p.sc, p.h * p.sc, languages, rand, {
+      hueShift,
+      curlBack: p.curlBack,
+      brightness: p.brightness ?? 1.0,
+      dew: Boolean(p.dew),
+      notch: p.notch ?? 0.06,
+      asym: p.asym,
+      textOverlay,
+    });
+    ctx.restore();
+  }
 
   return c;
 }
 
 /**
- * Realistic Pink Stargazer Lily petal:
- * Deep rose-magenta center band -> blush pink -> crisp pearlescent white edge + dark crimson throat spots.
+ * Rose hip + 5 downward-curling green-blue sepals beneath the bloom.
  */
-function buildPinkLilyPetal(scale, languages) {
+function buildRoseCalyx(scale) {
+  const w = 130;
+  const h = 92;
+  const c = createCanvas(w * scale, h * scale);
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
+
+  const cx = 65;
+  const cy = 24;
+
+  // 5 pointed sepals curling outward and downward under the cup
+  const sepals = [
+    { x: -16, y: 2, ang: -1.95, len: 42, wid: 13 },
+    { x: 16, y: 2, ang: 1.95, len: 42, wid: 13 },
+    { x: -10, y: 6, ang: -2.45, len: 38, wid: 12 },
+    { x: 10, y: 6, ang: 2.45, len: 38, wid: 12 },
+    { x: 0, y: 8, ang: Math.PI * 0.92, len: 32, wid: 12 },
+  ];
+
+  for (const sp of sepals) {
+    ctx.save();
+    ctx.translate(cx + sp.x, cy + sp.y);
+    ctx.rotate(sp.ang);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-sp.wid, -sp.len * 0.35, -sp.wid * 0.65, -sp.len * 0.78, 0, -sp.len);
+    ctx.bezierCurveTo(sp.wid * 0.65, -sp.len * 0.78, sp.wid, -sp.len * 0.35, 0, 0);
+    ctx.closePath();
+
+    const g = ctx.createLinearGradient(0, 0, 0, -sp.len);
+    g.addColorStop(0, '#0f3026');
+    g.addColorStop(0.55, '#256651');
+    g.addColorStop(1, '#6bb88b');
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(187, 247, 208, 0.48)';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Swollen green-teal rose hip (receptacle)
+  const hipGrad = ctx.createRadialGradient(cx - 3, cy + 4, 2, cx, cy + 7, 15);
+  hipGrad.addColorStop(0, '#4ca074');
+  hipGrad.addColorStop(0.6, '#1f5944');
+  hipGrad.addColorStop(1, '#0b291f');
+  ctx.fillStyle = hipGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 7, 13, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  return c;
+}
+
+/**
+ * Build 1 complete 3/4 Blue Rose variant (cached layer canvases + pre-composited fullBloom sprite).
+ */
+function buildRoseVariant(variantIdx, scale, languages, maxLayers, textOverlay) {
+  const rand = seededRand(9017 + variantIdx * 7919);
+  const hueShift = variantIdx % 2 === 0 ? 0 : 1;
+  const flip = variantIdx % 3 === 1 ? -1 : 1;
+
+  const core = buildRoseSpiralCore(scale, languages, rand, hueShift, textOverlay);
+  const calyx = buildRoseCalyx(scale);
+
+  // Layer 1: Inner upright hugging petals
+  const layer1 = buildRoseLayerCanvas(scale, languages, rand, hueShift, {
+    petals: [
+      { ox: -14 * flip, oy: -4, rot: -0.35 * flip, w: 46, h: 52, curlBack: 0.14, brightness: 0.95 },
+      { ox: 14 * flip, oy: -4, rot: 0.35 * flip, w: 46, h: 52, curlBack: 0.14, brightness: 0.95 },
+      { ox: 0, oy: 6, rot: 0.04 * flip, w: 48, h: 48, curlBack: 0.18, brightness: 1.0 },
+    ],
+  }, textOverlay);
+
+  // Layer 2: Inner-mid overlapping cup
+  const layer2 = buildRoseLayerCanvas(scale, languages, rand, hueShift, {
+    petals: [
+      { ox: -22 * flip, oy: -12, rot: -0.58 * flip, w: 54, h: 58, curlBack: 0.18, brightness: 0.92 },
+      { ox: 22 * flip, oy: -12, rot: 0.58 * flip, w: 54, h: 58, curlBack: 0.18, brightness: 0.92 },
+      { ox: -13 * flip, oy: 12, rot: -0.28 * flip, w: 56, h: 54, curlBack: 0.22, brightness: 1.04, dew: true },
+      { ox: 13 * flip, oy: 12, rot: 0.28 * flip, w: 56, h: 54, curlBack: 0.22, brightness: 1.04 },
+    ],
+  }, textOverlay);
+
+  // Layer 3: Outer-mid flaring petals
+  const layer3 = buildRoseLayerCanvas(scale, languages, rand, hueShift, {
+    petals: [
+      { ox: 0, oy: -18, rot: 0.02 * flip, w: 62, h: 62, curlBack: 0.2, brightness: 0.9 },
+      { ox: -30 * flip, oy: -4, rot: -0.82 * flip, w: 60, h: 60, curlBack: 0.24, brightness: 0.96 },
+      { ox: 30 * flip, oy: -4, rot: 0.82 * flip, w: 60, h: 60, curlBack: 0.24, brightness: 0.96 },
+      { ox: -18 * flip, oy: 18, rot: -0.46 * flip, w: 62, h: 56, curlBack: 0.26, brightness: 1.06 },
+      { ox: 18 * flip, oy: 18, rot: 0.46 * flip, w: 62, h: 56, curlBack: 0.26, brightness: 1.06, dew: true },
+    ],
+  }, textOverlay);
+
+  // Layer 4: Outer guard petals with rolled back rims
+  const layer4 = buildRoseLayerCanvas(scale, languages, rand, hueShift, {
+    petals: [
+      { ox: -22 * flip, oy: -16, rot: -0.62 * flip, w: 66, h: 66, curlBack: 0.26, brightness: 0.88 },
+      { ox: 22 * flip, oy: -16, rot: 0.62 * flip, w: 66, h: 66, curlBack: 0.26, brightness: 0.88 },
+      { ox: -36 * flip, oy: 4, rot: -1.06 * flip, w: 66, h: 62, curlBack: 0.28, brightness: 0.96, dew: true },
+      { ox: 36 * flip, oy: 4, rot: 1.06 * flip, w: 66, h: 62, curlBack: 0.28, brightness: 0.96 },
+      { ox: 0, oy: 24, rot: -0.04 * flip, w: 72, h: 56, curlBack: 0.3, brightness: 1.08, dew: true },
+    ],
+  }, textOverlay);
+
+  const layers = maxLayers <= 3 ? [layer1, layer4] : [layer1, layer2, layer3, layer4];
+
+  // Pre-composite the fully open rose (glow + calyx + all layers + core) into 1 sprite
+  // so steady-state swaying draws 1 drawImage instead of 7 per rose!
+  const fullSize = 200;
+  const fullBloom = createCanvas(fullSize * scale, fullSize * scale);
+  const fCtx = fullBloom.getContext('2d');
+  fCtx.scale(scale, scale);
+  const cx = 100;
+  const cy = 122;
+
+  const halo = fCtx.createRadialGradient(cx, cy - 18, 6, cx, cy - 18, 88);
+  halo.addColorStop(0, 'rgba(74, 163, 255, 0.22)');
+  halo.addColorStop(0.55, 'rgba(31, 86, 214, 0.08)');
+  halo.addColorStop(1, 'rgba(7, 7, 12, 0)');
+  fCtx.fillStyle = halo;
+  fCtx.fillRect(0, 0, fullSize, fullSize);
+
+  const cw = calyx.width / scale;
+  const ch = calyx.height / scale;
+  fCtx.drawImage(calyx, cx - cw * 0.5, cy - ch * 0.22, cw, ch);
+
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const l = layers[i];
+    const lw = l.width / scale;
+    const lh = l.height / scale;
+    fCtx.drawImage(l, cx - lw * 0.5, cy - lh * 0.64, lw, lh);
+  }
+
+  const bw = core.width / scale;
+  const bh = core.height / scale;
+  fCtx.drawImage(core, cx - bw * 0.5, cy - bh * 0.62, bw, bh);
+
+  return { core, calyx, layers, fullBloom };
+}
+
+/**
+ * White lily with ice-blue shading (default) OR pink Stargazer lily.
+ */
+function buildLilyPetal(scale, languages, colorMode = 'white') {
   const w = Math.round(92 * scale);
   const h = Math.round(168 * scale);
   const c = createCanvas(w, h);
@@ -287,72 +503,86 @@ function buildPinkLilyPetal(scale, languages) {
   trace();
   ctx.clip();
 
-  // White pearlescent base
+  const isWhite = colorMode !== 'pink';
   const outerGrad = ctx.createLinearGradient(46, 160, 46, 3);
-  outerGrad.addColorStop(0, '#fce7f3');
-  outerGrad.addColorStop(0.4, '#fff5f9');
-  outerGrad.addColorStop(1, '#ffffff');
+  if (isWhite) {
+    outerGrad.addColorStop(0, '#dbeafe');
+    outerGrad.addColorStop(0.35, '#f2f7ff');
+    outerGrad.addColorStop(1, '#ffffff');
+  } else {
+    outerGrad.addColorStop(0, '#fce7f3');
+    outerGrad.addColorStop(0.4, '#fff5f9');
+    outerGrad.addColorStop(1, '#ffffff');
+  }
   ctx.fillStyle = outerGrad;
   ctx.fillRect(0, 0, 92, 168);
 
-  // Stargazer pink/magenta radial blush inside petal leaving crisp white edges
-  const pinkWash = ctx.createRadialGradient(46, 98, 6, 46, 86, 56);
-  pinkWash.addColorStop(0, 'rgba(219, 39, 119, 0.92)');
-  pinkWash.addColorStop(0.45, 'rgba(244, 114, 182, 0.84)');
-  pinkWash.addColorStop(0.78, 'rgba(251, 207, 232, 0.55)');
-  pinkWash.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = pinkWash;
+  const wash = ctx.createRadialGradient(46, 102, 6, 46, 86, 56);
+  if (isWhite) {
+    wash.addColorStop(0, 'rgba(96, 165, 250, 0.72)');
+    wash.addColorStop(0.42, 'rgba(147, 197, 253, 0.5)');
+    wash.addColorStop(0.78, 'rgba(219, 234, 254, 0.25)');
+    wash.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  } else {
+    wash.addColorStop(0, 'rgba(219, 39, 119, 0.92)');
+    wash.addColorStop(0.45, 'rgba(244, 114, 182, 0.84)');
+    wash.addColorStop(0.78, 'rgba(251, 207, 232, 0.55)');
+    wash.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  }
+  ctx.fillStyle = wash;
   ctx.fillRect(0, 0, 92, 168);
 
-  // Distinct deeper magenta central stripe & chartreuse-white throat base
+  // Midrib tint
   const midStripe = ctx.createLinearGradient(46, 158, 46, 16);
-  midStripe.addColorStop(0, 'rgba(190, 224, 130, 0.65)');
-  midStripe.addColorStop(0.18, 'rgba(219, 39, 119, 0.72)');
-  midStripe.addColorStop(0.75, 'rgba(244, 114, 182, 0.45)');
-  midStripe.addColorStop(1, 'rgba(255, 255, 255, 0.15)');
+  if (isWhite) {
+    midStripe.addColorStop(0, 'rgba(163, 210, 140, 0.52)');
+    midStripe.addColorStop(0.2, 'rgba(74, 163, 255, 0.55)');
+    midStripe.addColorStop(0.8, 'rgba(191, 230, 255, 0.35)');
+    midStripe.addColorStop(1, 'rgba(255, 255, 255, 0.1)');
+  } else {
+    midStripe.addColorStop(0, 'rgba(190, 224, 130, 0.65)');
+    midStripe.addColorStop(0.18, 'rgba(219, 39, 119, 0.72)');
+    midStripe.addColorStop(0.75, 'rgba(244, 114, 182, 0.45)');
+    midStripe.addColorStop(1, 'rgba(255, 255, 255, 0.15)');
+  }
   ctx.strokeStyle = midStripe;
-  ctx.lineWidth = 8;
+  ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(46, 154);
   ctx.lineTo(46, 18);
   ctx.stroke();
 
-  // Subtle woven love phrases in deep rose ink inside the pink blush
-  weaveSubtleCalligraphy(ctx, 92, 168, languages, {
-    color: '#831843',
-    alpha: 0.22,
-    rowStep: 9.2,
-    tilt: -0.06,
-  });
+  const lilyOverlay = buildSharedCalligraphyOverlay(
+    languages,
+    scale,
+    isWhite ? '#1e40af' : '#831843',
+    0.14
+  );
+  ctx.drawImage(lilyOverlay, 0, 0, 92, 168);
 
-  // Authentic Stargazer crimson-burgundy spots near the throat
-  ctx.fillStyle = 'rgba(136, 19, 55, 0.85)';
+  // Throat freckles
+  ctx.fillStyle = isWhite ? 'rgba(30, 64, 175, 0.45)' : 'rgba(136, 19, 55, 0.82)';
   const spots = [
-    [40, 128, 1.9], [52, 126, 1.8], [36, 116, 1.7], [56, 114, 1.7],
-    [42, 108, 1.5], [50, 104, 1.6], [34, 100, 1.4], [58, 98, 1.4],
-    [44, 92, 1.4], [51, 88, 1.3], [38, 86, 1.2], [48, 78, 1.2],
+    [40, 128, 1.7], [52, 126, 1.6], [36, 116, 1.5], [56, 114, 1.5],
+    [42, 106, 1.3], [50, 102, 1.4], [38, 94, 1.2], [54, 92, 1.2],
   ];
   for (const [sx, sy, sr] of spots) {
     ctx.beginPath();
-    ctx.ellipse(sx, sy, sr * 0.85, sr * 1.25, 0.15, 0, Math.PI * 2);
+    ctx.ellipse(sx, sy, sr * 0.85, sr * 1.2, 0.15, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
 
-  // Crisp luminous white petal edge
   trace();
-  ctx.strokeStyle = 'rgba(255, 245, 250, 0.94)';
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = isWhite ? 'rgba(224, 242, 254, 0.96)' : 'rgba(255, 245, 250, 0.94)';
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
   return c;
 }
 
-/**
- * Unopened / half-open pink lily bud (like top buds in her lily reference photo).
- */
-function buildPinkLilyBud(scale) {
+function buildLilyBud(scale, colorMode = 'white') {
   const w = Math.round(52 * scale);
   const h = Math.round(106 * scale);
   const c = createCanvas(w, h);
@@ -366,122 +596,272 @@ function buildPinkLilyBud(scale) {
   ctx.closePath();
 
   const grad = ctx.createLinearGradient(26, 98, 26, 6);
-  grad.addColorStop(0, '#5a8f49');
-  grad.addColorStop(0.28, '#f472b6');
-  grad.addColorStop(0.7, '#fbcfe8');
-  grad.addColorStop(1, '#fff1f7');
+  if (colorMode !== 'pink') {
+    grad.addColorStop(0, '#3e7a5e');
+    grad.addColorStop(0.28, '#93c5fd');
+    grad.addColorStop(0.7, '#e0f2fe');
+    grad.addColorStop(1, '#ffffff');
+  } else {
+    grad.addColorStop(0, '#5a8f49');
+    grad.addColorStop(0.28, '#f472b6');
+    grad.addColorStop(0.7, '#fbcfe8');
+    grad.addColorStop(1, '#fff1f7');
+  }
   ctx.fillStyle = grad;
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255, 240, 246, 0.85)';
+  ctx.strokeStyle = 'rgba(224, 242, 254, 0.88)';
   ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  // Bud seam line
-  ctx.beginPath();
-  ctx.moveTo(26, 92);
-  ctx.quadraticCurveTo(22, 50, 26, 10);
-  ctx.strokeStyle = 'rgba(190, 24, 93, 0.45)';
-  ctx.lineWidth = 1.1;
   ctx.stroke();
 
   return c;
 }
 
+function drawSingleSerratedLeaflet(ctx, len, wid) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  // Left serrated edge
+  const teeth = 6;
+  for (let i = 1; i <= teeth; i++) {
+    const t = i / (teeth + 1);
+    const baseW = Math.sin(t * Math.PI) * wid;
+    ctx.lineTo(-baseW * 1.08, -len * (t - 0.04));
+    ctx.lineTo(-baseW * 0.82, -len * t);
+  }
+  ctx.lineTo(0, -len);
+  // Right serrated edge
+  for (let i = teeth; i >= 1; i--) {
+    const t = i / (teeth + 1);
+    const baseW = Math.sin(t * Math.PI) * wid;
+    ctx.lineTo(baseW * 0.82, -len * t);
+    ctx.lineTo(baseW * 1.08, -len * (t - 0.04));
+  }
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(0, 0, 0, -len);
+  grad.addColorStop(0, '#0a251f');
+  grad.addColorStop(0.55, '#195042');
+  grad.addColorStop(1, '#3b8668');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.34)';
+  ctx.lineWidth = 0.85;
+  ctx.stroke();
+
+  // Midrib & lateral veins
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, -2);
+  ctx.lineTo(0, -len + 4);
+  ctx.stroke();
+  ctx.restore();
+}
+
 /**
- * Natural botanical green leaves (rose serrated oval leaf & lily slender lance leaf).
+ * Compound 5-leaflet serrated rose leaf in deep teal-green.
  */
-function buildGreenLeaf(scale, languages, slender = false) {
-  const w = Math.round((slender ? 54 : 84) * scale);
-  const h = Math.round((slender ? 136 : 112) * scale);
+function buildRoseCompoundLeaf(scale) {
+  const w = Math.round(118 * scale);
+  const h = Math.round(132 * scale);
   const c = createCanvas(w, h);
   const ctx = c.getContext('2d');
   ctx.scale(scale, scale);
 
-  const vw = slender ? 54 : 84;
-  const vh = slender ? 136 : 112;
+  const cx = 59;
+  const cy = 124;
 
-  const trace = () => {
-    ctx.beginPath();
-    if (slender) {
-      ctx.moveTo(27, 130);
-      ctx.bezierCurveTo(8, 94, 8, 38, 27, 4);
-      ctx.bezierCurveTo(46, 38, 46, 94, 27, 130);
-    } else {
-      ctx.moveTo(42, 106);
-      ctx.bezierCurveTo(10, 88, 6, 38, 42, 6);
-      ctx.bezierCurveTo(78, 38, 74, 88, 42, 106);
-    }
-    ctx.closePath();
-  };
-
-  ctx.save();
-  trace();
-  ctx.clip();
-
-  const grad = ctx.createLinearGradient(vw * 0.5, vh, vw * 0.5, 0);
-  grad.addColorStop(0, '#0f2b14');
-  grad.addColorStop(0.5, '#1e5427');
-  grad.addColorStop(1, '#3f8746');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, vw, vh);
-
-  // Glossy diagonal light sheen
-  const gloss = ctx.createLinearGradient(0, 0, vw, vh);
-  gloss.addColorStop(0, 'rgba(187, 247, 208, 0.2)');
-  gloss.addColorStop(0.5, 'rgba(187, 247, 208, 0.04)');
-  gloss.addColorStop(1, 'rgba(5, 20, 10, 0.3)');
-  ctx.fillStyle = gloss;
-  ctx.fillRect(0, 0, vw, vh);
-
-  weaveSubtleCalligraphy(ctx, vw, vh, languages, {
-    color: '#bbf7d0',
-    alpha: 0.14,
-    rowStep: 9.5,
-    tilt: -0.15,
-  });
-
-  // Leaf midrib & lateral veins
-  ctx.strokeStyle = 'rgba(163, 230, 155, 0.55)';
-  ctx.lineWidth = 1.4;
+  // Central petiole stalk
+  ctx.strokeStyle = '#1d5646';
+  ctx.lineWidth = 2.1;
+  ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(vw * 0.5, vh - 4);
-  ctx.lineTo(vw * 0.5, 8);
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx, cy - 66);
   ctx.stroke();
 
-  if (!slender) {
-    ctx.strokeStyle = 'rgba(163, 230, 155, 0.28)';
-    ctx.lineWidth = 0.9;
-    for (let y = 30; y <= 84; y += 16) {
-      ctx.beginPath();
-      ctx.moveTo(vw * 0.5, y);
-      ctx.quadraticCurveTo(vw * 0.3, y - 6, vw * 0.16, y - 14);
-      ctx.moveTo(vw * 0.5, y);
-      ctx.quadraticCurveTo(vw * 0.7, y - 6, vw * 0.84, y - 14);
-      ctx.stroke();
-    }
-  }
+  // Lower lateral pair
+  ctx.save();
+  ctx.translate(cx, cy - 26);
+  ctx.rotate(-1.02);
+  drawSingleSerratedLeaflet(ctx, 40, 14);
   ctx.restore();
 
-  trace();
-  ctx.strokeStyle = 'rgba(134, 239, 172, 0.35)';
-  ctx.lineWidth = 1.1;
+  ctx.save();
+  ctx.translate(cx, cy - 26);
+  ctx.rotate(1.02);
+  drawSingleSerratedLeaflet(ctx, 40, 14);
+  ctx.restore();
+
+  // Upper lateral pair
+  ctx.save();
+  ctx.translate(cx, cy - 50);
+  ctx.rotate(-0.88);
+  drawSingleSerratedLeaflet(ctx, 44, 15);
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(cx, cy - 50);
+  ctx.rotate(0.88);
+  drawSingleSerratedLeaflet(ctx, 44, 15);
+  ctx.restore();
+
+  // Terminal leaflet
+  ctx.save();
+  ctx.translate(cx, cy - 64);
+  drawSingleSerratedLeaflet(ctx, 54, 18);
+  ctx.restore();
+
+  return c;
+}
+
+function buildSlenderLilyLeaf(scale) {
+  const w = Math.round(52 * scale);
+  const h = Math.round(134 * scale);
+  const c = createCanvas(w, h);
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
+
+  ctx.beginPath();
+  ctx.moveTo(26, 128);
+  ctx.bezierCurveTo(8, 92, 8, 38, 26, 4);
+  ctx.bezierCurveTo(44, 38, 44, 92, 26, 128);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(26, 128, 26, 4);
+  grad.addColorStop(0, '#0b2922');
+  grad.addColorStop(0.55, '#195443');
+  grad.addColorStop(1, '#3f8a6b');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.32)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.48)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(26, 124);
+  ctx.lineTo(26, 10);
   ctx.stroke();
 
   return c;
 }
 
-export function buildFlowerSpriteAtlas(languages, spriteScale = 1.0) {
+export function buildFlowerSpriteAtlas(languages, options = {}) {
+  const {
+    spriteScale = 1.0,
+    tierName = 'high',
+    lilyColor = 'white',
+  } = options;
+
+  const variantCount = tierName === 'low' ? 3 : 5;
+  const maxLayers = tierName === 'low' ? 3 : 5;
+  const roseTextOverlay = buildSharedCalligraphyOverlay(languages, spriteScale, '#d8efff', 0.15);
+
+  const roseVariants = [];
+  for (let i = 0; i < variantCount; i++) {
+    roseVariants.push(buildRoseVariant(i, spriteScale, languages, maxLayers, roseTextOverlay));
+  }
+
+  const lilyPetal = buildLilyPetal(spriteScale, languages, lilyColor);
+  const lilyBud = buildLilyBud(spriteScale, lilyColor);
+
+  // Pre-composite fully open lily (with & without bud) so steady-state renders in 1 drawImage
+  const buildFullLily = (withBud) => {
+    const size = 210;
+    const c = createCanvas(size * spriteScale, size * spriteScale);
+    const lctx = c.getContext('2d');
+    lctx.scale(spriteScale, spriteScale);
+    const cx = 105;
+    const cy = 112;
+    const isWhite = lilyColor !== 'pink';
+
+    if (withBud) {
+      lctx.save();
+      lctx.strokeStyle = '#24664f';
+      lctx.lineWidth = 2.5;
+      lctx.lineCap = 'round';
+      lctx.beginPath();
+      lctx.moveTo(cx, cy + 14);
+      lctx.quadraticCurveTo(cx + 18, cy - 6, cx + 26, cy - 32);
+      lctx.stroke();
+
+      const bw = lilyBud.width / spriteScale * 0.62;
+      const bh = lilyBud.height / spriteScale * 0.62;
+      lctx.translate(cx + 26, cy - 32);
+      lctx.rotate(0.42);
+      lctx.drawImage(lilyBud, -bw * 0.5, -bh * 0.92, bw, bh);
+      lctx.restore();
+    }
+
+    lctx.save();
+    lctx.translate(cx, cy);
+    lctx.scale(1, 0.88);
+    const baseW = (lilyPetal.width / spriteScale) * 0.62;
+    const baseH = (lilyPetal.height / spriteScale) * 0.7;
+
+    for (let layer = 0; layer < 2; layer++) {
+      for (let i = 0; i < 3; i++) {
+        const ang = (layer * Math.PI) / 3 + (i * Math.PI * 2) / 3;
+        lctx.save();
+        lctx.rotate(ang);
+        lctx.globalAlpha = layer === 0 ? 0.9 : 0.98;
+        lctx.drawImage(lilyPetal, -baseW * 0.5, -baseH * 0.94, baseW, baseH);
+        lctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const ang = (i * Math.PI * 2) / 6 + 0.22;
+      const len = 58 * 0.42;
+      const tx = Math.cos(ang) * len;
+      const ty = Math.sin(ang) * len;
+      const cxp = Math.cos(ang + 0.25) * len * 0.52;
+      const cyp = Math.sin(ang + 0.25) * len * 0.52 - 4;
+      lctx.strokeStyle = isWhite ? 'rgba(219, 234, 254, 0.94)' : 'rgba(252, 231, 243, 0.92)';
+      lctx.lineWidth = 1.4;
+      lctx.beginPath();
+      lctx.moveTo(0, 0);
+      lctx.quadraticCurveTo(cxp, cyp, tx, ty);
+      lctx.stroke();
+
+      lctx.fillStyle = '#d97706';
+      lctx.beginPath();
+      lctx.ellipse(tx, ty, 3.6, 1.8, ang + 0.4, 0, Math.PI * 2);
+      lctx.fill();
+      lctx.fillStyle = '#fde68a';
+      lctx.beginPath();
+      lctx.ellipse(tx - 0.4, ty - 0.4, 2.2, 0.9, ang + 0.4, 0, Math.PI * 2);
+      lctx.fill();
+    }
+
+    lctx.strokeStyle = isWhite ? '#a7f3d0' : '#bef264';
+    lctx.lineWidth = 1.9;
+    lctx.beginPath();
+    lctx.moveTo(0, 0);
+    lctx.quadraticCurveTo(4, -8, 7, -15);
+    lctx.stroke();
+    lctx.fillStyle = isWhite ? '#3b82f6' : '#9d174d';
+    lctx.beginPath();
+    lctx.arc(7, -15, 2.6, 0, Math.PI * 2);
+    lctx.fill();
+    lctx.restore();
+    return c;
+  };
+
   return {
     scale: spriteScale,
-    roseCupLeft: buildRoseCupPetal(spriteScale, languages, 'left'),
-    roseCupRight: buildRoseCupPetal(spriteScale, languages, 'right'),
-    roseCupCenter: buildRoseCupPetal(spriteScale, languages, 'center'),
-    roseHeartBud: buildRoseHeartBud(spriteScale, languages),
-    roseSepal: buildRoseSepal(spriteScale),
-    lilyPetal: buildPinkLilyPetal(spriteScale, languages),
-    lilyBud: buildPinkLilyBud(spriteScale),
-    roseLeaf: buildGreenLeaf(spriteScale, languages, false),
-    lilyLeaf: buildGreenLeaf(spriteScale, languages, true),
+    lilyColor,
+    roseVariants,
+    lilyPetal,
+    lilyBud,
+    fullLily: buildFullLily(false),
+    fullLilyWithBud: buildFullLily(true),
+    roseLeaf: buildRoseCompoundLeaf(spriteScale),
+    lilyLeaf: buildSlenderLilyLeaf(spriteScale),
   };
 }

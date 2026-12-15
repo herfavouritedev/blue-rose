@@ -2,8 +2,8 @@ import { CONFIG } from '../config.js';
 import { startDaysTogetherCounter } from './counter.js';
 
 /**
- * Controls the line-by-line heartfelt message reveal, finale crown,
- * and 3-tap crown secret easter egg.
+ * Character-by-character typewriter reveal with soft glow,
+ * "Skip animation" tap, finale crown, and 3-tap crown secret easter egg.
  */
 export class MessageController {
   constructor({ onCrownBurst }) {
@@ -11,7 +11,9 @@ export class MessageController {
     this.timers = [];
     this.stopDaysTimer = null;
     this.crownTaps = 0;
-    this.crownBound = false;
+    this.bound = false;
+    this.lineEls = [];
+    this.isTyping = false;
   }
 
   clearTimers() {
@@ -26,6 +28,8 @@ export class MessageController {
   reset() {
     this.clearTimers();
     this.crownTaps = 0;
+    this.isTyping = false;
+    this.lineEls = [];
 
     const card = document.getElementById('letter-card');
     const linesBox = document.getElementById('letter-lines');
@@ -33,6 +37,7 @@ export class MessageController {
     const metaEl = document.getElementById('finale-meta');
     const crownBtn = document.getElementById('royal-crown-btn');
     const secretEl = document.getElementById('crown-secret');
+    const skipBtn = document.getElementById('skip-typing-btn');
 
     card.classList.remove('is-visible');
     card.hidden = true;
@@ -44,6 +49,29 @@ export class MessageController {
     crownBtn.hidden = true;
     secretEl.hidden = true;
     secretEl.textContent = '';
+    if (skipBtn) skipBtn.hidden = true;
+  }
+
+  finishImmediately() {
+    this.clearTimers();
+    this.isTyping = false;
+
+    const linesBox = document.getElementById('letter-lines');
+    const sigEl = document.getElementById('letter-signature');
+    const metaEl = document.getElementById('finale-meta');
+    const skipBtn = document.getElementById('skip-typing-btn');
+
+    linesBox.querySelectorAll('.letter-line').forEach((p, i) => {
+      p.textContent = CONFIG.heartfeltLines[i] || '';
+      p.classList.add('is-visible');
+      p.classList.remove('is-typing-active');
+    });
+
+    if (skipBtn) skipBtn.hidden = true;
+    sigEl.textContent = CONFIG.signature;
+    sigEl.classList.add('is-visible');
+    metaEl.hidden = false;
+    this.stopDaysTimer = startDaysTogetherCounter(CONFIG.anniversaryDate);
   }
 
   reveal(reducedMotion = false) {
@@ -56,12 +84,12 @@ export class MessageController {
     const closingEl = document.getElementById('closing-line');
     const crownBtn = document.getElementById('royal-crown-btn');
     const secretEl = document.getElementById('crown-secret');
+    const skipBtn = document.getElementById('skip-typing-btn');
 
     linesBox.innerHTML = '';
-    const lineEls = CONFIG.heartfeltLines.map((text) => {
+    this.lineEls = CONFIG.heartfeltLines.map(() => {
       const p = document.createElement('p');
       p.className = 'letter-line';
-      p.textContent = text;
       linesBox.appendChild(p);
       return p;
     });
@@ -76,30 +104,8 @@ export class MessageController {
       crownBtn.classList.add('is-visible');
     });
 
-    const stepDelay = reducedMotion ? 120 : 1150;
-    lineEls.forEach((el, idx) => {
-      const id = setTimeout(() => {
-        el.classList.add('is-visible');
-      }, 250 + idx * stepDelay);
-      this.timers.push(id);
-    });
-
-    const afterLinesDelay = 350 + lineEls.length * stepDelay;
-    this.timers.push(
-      setTimeout(() => {
-        sigEl.classList.add('is-visible');
-      }, afterLinesDelay)
-    );
-
-    this.timers.push(
-      setTimeout(() => {
-        metaEl.hidden = false;
-        this.stopDaysTimer = startDaysTogetherCounter(CONFIG.anniversaryDate);
-      }, afterLinesDelay + (reducedMotion ? 100 : 650))
-    );
-
-    if (!this.crownBound) {
-      this.crownBound = true;
+    if (!this.bound) {
+      this.bound = true;
       crownBtn.addEventListener('click', () => {
         this.crownTaps++;
         const rect = crownBtn.getBoundingClientRect();
@@ -109,6 +115,58 @@ export class MessageController {
           secretEl.hidden = false;
         }
       });
+
+      skipBtn?.addEventListener('click', () => {
+        this.finishImmediately();
+      });
     }
+
+    if (reducedMotion) {
+      this.finishImmediately();
+      return;
+    }
+
+    this.isTyping = true;
+    if (skipBtn) skipBtn.hidden = false;
+
+    let lineIdx = 0;
+    let charIdx = 0;
+
+    const stepType = () => {
+      if (!this.isTyping) return;
+      if (lineIdx >= CONFIG.heartfeltLines.length) {
+        this.isTyping = false;
+        if (skipBtn) skipBtn.hidden = true;
+        sigEl.classList.add('is-visible');
+        this.timers.push(
+          setTimeout(() => {
+            metaEl.hidden = false;
+            this.stopDaysTimer = startDaysTogetherCounter(CONFIG.anniversaryDate);
+          }, 360)
+        );
+        return;
+      }
+
+      const targetLine = CONFIG.heartfeltLines[lineIdx];
+      const p = this.lineEls[lineIdx];
+      p.classList.add('is-visible', 'is-typing-active');
+
+      // Advance smoothly using Unicode-safe Array.from for emojis
+      const chars = Array.from(targetLine);
+      if (charIdx < chars.length) {
+        charIdx++;
+        p.textContent = chars.slice(0, charIdx).join('');
+        const lastChar = chars[charIdx - 1];
+        const delay = lastChar === ',' || lastChar === '.' ? 95 : 26;
+        this.timers.push(setTimeout(stepType, delay));
+      } else {
+        p.classList.remove('is-typing-active');
+        lineIdx++;
+        charIdx = 0;
+        this.timers.push(setTimeout(stepType, 260));
+      }
+    };
+
+    this.timers.push(setTimeout(stepType, 280));
   }
 }

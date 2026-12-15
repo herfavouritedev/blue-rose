@@ -1,7 +1,7 @@
 import { CONFIG } from '../config.js';
 
 /**
- * Renders Her 7-Photo Royal Gallery and click-to-zoom / click-to-zoom-out lightbox.
+ * Renders Her Royal Gallery (empty-safe) and click-to-zoom / click-to-zoom-out lightbox.
  */
 export function initPhotoGallery() {
   const section = document.getElementById('gallery-section');
@@ -10,10 +10,7 @@ export function initPhotoGallery() {
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
 
-  const photos = Array.isArray(CONFIG.photos) ? CONFIG.photos : [];
-  if (!section || !grid || !photos.length) return;
-
-  // Populate Artist Spotlight
+  // Always populate Artist Spotlight regardless of whether photos exist
   const artistMsg = document.getElementById('artist-message');
   const igLink = document.getElementById('artist-ig-link');
   const webLink = document.getElementById('artist-web-link');
@@ -25,6 +22,13 @@ export function initPhotoGallery() {
   if (webLink) {
     webLink.textContent = CONFIG.artist.websiteLabel;
     webLink.href = CONFIG.artist.websiteUrl;
+  }
+
+  const photos = Array.isArray(CONFIG.photos) ? CONFIG.photos : [];
+  if (!section || !grid || !photos.length) {
+    if (section) section.hidden = true;
+    if (jumpLink) jumpLink.hidden = true;
+    return;
   }
 
   let lastTriggerEl = null;
@@ -51,7 +55,6 @@ export function initPhotoGallery() {
     }, 240);
   }
 
-  // Click anywhere on the zoomed photo or backdrop to zoom back out
   lightbox.addEventListener('click', closeZoom);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !lightbox.hidden) {
@@ -60,7 +63,13 @@ export function initPhotoGallery() {
   });
 
   grid.innerHTML = '';
+  let remaining = photos.length;
+
   photos.forEach((item, idx) => {
+    if (!item?.src) {
+      remaining--;
+      return;
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'royal-photo-frame';
@@ -73,6 +82,11 @@ export function initPhotoGallery() {
     img.alt = item.alt || `Arushi ${idx + 1}`;
     img.addEventListener('error', () => {
       btn.remove();
+      remaining--;
+      if (remaining <= 0) {
+        section.hidden = true;
+        if (jumpLink) jumpLink.hidden = true;
+      }
     });
 
     btn.appendChild(img);
@@ -80,6 +94,11 @@ export function initPhotoGallery() {
     grid.appendChild(btn);
   });
 
-  section.hidden = false;
-  if (jumpLink) jumpLink.hidden = false;
+  if (remaining > 0) {
+    section.hidden = false;
+    if (jumpLink) jumpLink.hidden = false;
+  } else {
+    section.hidden = true;
+    if (jumpLink) jumpLink.hidden = true;
+  }
 }

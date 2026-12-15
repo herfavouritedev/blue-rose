@@ -64,8 +64,9 @@ export function createSparkleTextures() {
 }
 
 export class GlitterField {
-  constructor(starCount, dustCount, textures) {
+  constructor(starCount, dustCount, textures, additive = true) {
     this.textures = textures;
+    this.additive = additive;
     this.width = 390;
     this.height = 844;
     this.stars = [];
@@ -135,7 +136,9 @@ export class GlitterField {
   draw(ctx) {
     const t = this._time || 0;
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+    if (this.additive) {
+      ctx.globalCompositeOperation = 'lighter';
+    }
 
     for (let i = 0; i < this.stars.length; i++) {
       const s = this.stars[i];

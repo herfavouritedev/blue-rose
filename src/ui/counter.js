@@ -1,13 +1,11 @@
 /**
- * Language count-up display and live "Days Together" counter.
+ * Worldwide language banner & live WCAG-accessible "Days Together" counter.
  */
 
-export function updateLanguageCounter(count, total) {
+export function showLanguageBanner() {
   const box = document.getElementById('lang-counter');
-  const numEl = document.getElementById('lang-count-num');
-  if (!box || !numEl) return;
+  if (!box) return;
   box.classList.add('is-visible');
-  numEl.textContent = String(Math.min(total, Math.max(0, Math.round(count))));
 }
 
 export function startDaysTogetherCounter(isoStartDate) {

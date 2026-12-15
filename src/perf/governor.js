@@ -16,11 +16,11 @@ export const TIER_PRESETS = {
   },
   medium: {
     name: 'medium',
-    maxDpr: 1.5,
-    spriteScale: 1.0,
+    maxDpr: 1.35,
+    spriteScale: 0.9,
     flowerCount: 9,
-    glitterStars: 40,
-    goldDust: 22,
+    glitterStars: 36,
+    goldDust: 18,
     swayEnabled: true,
   },
   high: {
@@ -128,14 +128,13 @@ export class FpsGovernor {
 
     const fps = (this.frames * 1000) / elapsed;
     this.avgFpsHistory.push(fps);
-    if (this.avgFpsHistory.length > 30) this.avgFpsHistory.shift();
+    if (this.avgFpsHistory.length > 5) this.avgFpsHistory.shift();
 
     this.frames = 0;
     this.windowStart = now;
 
     if (fps < 45) {
       this.lowStreak++;
-      // Step down after 1s below 45 FPS (avoid first-frame cold start blip by checking >= 1)
       if (this.lowStreak >= 1 && this.stepLevel < 3) {
         this.stepDown(fps);
         this.lowStreak = 0;
@@ -150,10 +149,12 @@ export class FpsGovernor {
     if (this.stepLevel === 1) {
       this.tier.glitterStars = Math.max(14, Math.round(this.tier.glitterStars * 0.55));
       this.tier.goldDust = Math.max(6, Math.round(this.tier.goldDust * 0.5));
+      this.tier.maxDpr = Math.min(this.tier.maxDpr, 1.15);
     } else if (this.stepLevel === 2) {
       this.tier.flowerCount = Math.max(5, Math.min(this.tier.flowerCount - 2, 7));
+      this.tier.maxDpr = Math.min(this.tier.maxDpr, 1.0);
     } else if (this.stepLevel === 3) {
-      this.tier.maxDpr = Math.min(this.tier.maxDpr, 1.15);
+      this.tier.maxDpr = 1.0;
       this.tier.swayEnabled = false;
     }
     this.onStepDown?.(this.tier, this.stepLevel, currentFps);

@@ -2,35 +2,44 @@ import { CONFIG } from './config.js';
 import { buildFlowerSpriteAtlas } from './flowers/sprites.js';
 import { drawGrowingStem, easeOutCubic } from './flowers/stem.js';
 import { drawBlueRose } from './flowers/rose.js';
-import { drawPinkLily } from './flowers/lily.js';
+import { drawLily } from './flowers/lily.js';
 import { createSparkleTextures, GlitterField } from './fx/glitter.js';
 import { BurstManager } from './fx/burst.js';
 import { FpsGovernor } from './perf/governor.js';
-import { updateLanguageCounter } from './ui/counter.js';
+import { showLanguageBanner } from './ui/counter.js';
 import { MessageController } from './ui/message.js';
 import { MusicController } from './ui/music.js';
 import { initPhotoGallery } from './ui/gallery.js';
 
 /**
- * Airy botanical bouquet blueprint with clearly visible green stems ("sticks")
- * fanning upward from a gold-ribbon hand-tied bundle:
- * alternating velvet royal-blue roses and pink Stargazer lilies.
+ * Roses-dominant bouquet blueprint with supporting lilies behind/beside,
+ * slightly tilted organic florist angle, and visible teal-green stems.
+ * Order: first 5 = low tier, first 7 = medium tier, all 10 = high tier.
  */
 const BOUQUET_BLUEPRINT = [
-  // Hero pair (tall center-left Blue Rose + tall center-right Pink Stargazer Lily with bud)
-  { type: 'rose', dx: -0.14, dy: -0.46, radius: 46, stemCurve: -0.06, delay: 1.4, rot: -0.08, bud: false },
-  { type: 'lily', dx: 0.16, dy: -0.48, radius: 50, stemCurve: 0.06, delay: 2.3, rot: 0.14, bud: true },
-  // Center crown Blue Rose + mid-left Pink Lily
-  { type: 'rose', dx: 0.02, dy: -0.58, radius: 44, stemCurve: 0.01, delay: 3.1, rot: 0.05, bud: false },
-  { type: 'lily', dx: -0.29, dy: -0.34, radius: 46, stemCurve: -0.1, delay: 3.7, rot: -0.24, bud: true },
-  // Mid-right Blue Rose + lower center Pink Lily
-  { type: 'rose', dx: 0.29, dy: -0.33, radius: 43, stemCurve: 0.1, delay: 4.2, rot: 0.18, bud: false },
-  // Medium-tier framing stems
-  { type: 'lily', dx: 0.01, dy: -0.34, radius: 44, stemCurve: -0.02, delay: 4.7, rot: 0.04, bud: false },
-  { type: 'rose', dx: -0.24, dy: -0.52, radius: 38, stemCurve: -0.09, delay: 5.1, rot: -0.18, bud: false },
-  // High-tier botanical depth
-  { type: 'rose', dx: 0.24, dy: -0.51, radius: 38, stemCurve: 0.09, delay: 5.5, rot: 0.16, bud: false },
-  { type: 'lily', dx: -0.11, dy: -0.27, radius: 41, stemCurve: -0.04, delay: 5.9, rot: -0.12, bud: false },
+  // 1-2: Hero foreground Blue Roses (largest)
+  { type: 'rose', variant: 0, dx: -0.04, dy: -0.46, radius: 58, stemCurve: -0.04, delay: 1.3, rot: -0.08, bud: false, back: false },
+  { type: 'rose', variant: 1, dx: 0.14, dy: -0.54, radius: 55, stemCurve: 0.05, delay: 2.0, rot: 0.12, bud: false, back: false },
+  // 3: Supporting White Ice-Blue Lily beside/behind
+  { type: 'lily', variant: 0, dx: -0.24, dy: -0.44, radius: 44, stemCurve: -0.09, delay: 2.6, rot: -0.22, bud: true, back: true },
+  // 4: Tall crown Blue Rose
+  { type: 'rose', variant: 2, dx: 0.03, dy: -0.58, radius: 52, stemCurve: 0.01, delay: 3.2, rot: 0.03, bud: false, back: false },
+  // 5: Supporting Lily on right
+  { type: 'lily', variant: 1, dx: 0.27, dy: -0.38, radius: 43, stemCurve: 0.09, delay: 3.7, rot: 0.24, bud: true, back: true },
+  // 6-7: Medium tier roses adding lush fullness
+  { type: 'rose', variant: 3, dx: -0.20, dy: -0.32, radius: 48, stemCurve: -0.08, delay: 4.2, rot: -0.18, bud: false, back: false },
+  { type: 'rose', variant: 4, dx: 0.19, dy: -0.30, radius: 47, stemCurve: 0.07, delay: 4.6, rot: 0.2, bud: false, back: false },
+  // 8-10: High tier extra roses + background lily
+  { type: 'lily', variant: 0, dx: -0.08, dy: -0.27, radius: 40, stemCurve: -0.03, delay: 5.0, rot: -0.1, bud: false, back: true },
+  { type: 'rose', variant: 1, dx: -0.13, dy: -0.57, radius: 46, stemCurve: -0.05, delay: 5.3, rot: -0.14, bud: false, back: true },
+  { type: 'rose', variant: 2, dx: 0.27, dy: -0.51, radius: 45, stemCurve: 0.1, delay: 5.6, rot: 0.22, bud: false, back: true },
+];
+
+// Tiny baby's-breath clusters (normalized offsets around bouquet heart)
+const BABYS_BREATH = [
+  [-0.29, -0.52], [-0.17, -0.64], [0.14, -0.66], [0.32, -0.46],
+  [-0.31, -0.33], [0.31, -0.28], [-0.01, -0.35], [0.09, -0.41],
+  [-0.21, -0.48], [0.22, -0.44],
 ];
 
 export function startGarden({ languages, initialTier }) {
@@ -47,8 +56,14 @@ export function startGarden({ languages, initialTier }) {
   const replayBtn = document.getElementById('replay-btn');
 
   const textures = createSparkleTextures();
-  const atlas = buildFlowerSpriteAtlas(languages, initialTier.spriteScale);
-  const glitter = new GlitterField(initialTier.glitterStars, initialTier.goldDust, textures);
+  const atlas = buildFlowerSpriteAtlas(languages, {
+    spriteScale: initialTier.spriteScale,
+    tierName: initialTier.name,
+    lilyColor: CONFIG.lilyColor || 'white',
+  });
+  // Two lightweight glitter layers: non-additive back gold-dust aura + twinkling foreground stars
+  const backDust = new GlitterField(0, Math.max(8, Math.round(initialTier.goldDust * 0.7)), textures, false);
+  const glitter = new GlitterField(initialTier.glitterStars, Math.max(6, Math.round(initialTier.goldDust * 0.5)), textures, true);
   const burst = new BurstManager(textures, languages);
   new MusicController();
   initPhotoGallery();
@@ -65,9 +80,11 @@ export function startGarden({ languages, initialTier }) {
   let dpr = 1;
   let activeTier = {
     ...initialTier,
-    flowerCount: initialTier.name === 'low' ? 5 : initialTier.name === 'medium' ? 7 : 9,
+    flowerCount: initialTier.name === 'low' ? 5 : initialTier.name === 'medium' ? 7 : 10,
   };
   let flowers = [];
+  let breathNodes = [];
+  let ribbonPos = { x: 195, y: 380 };
   let parallaxX = 0;
   let parallaxY = 0;
   let targetParallaxX = 0;
@@ -79,16 +96,19 @@ export function startGarden({ languages, initialTier }) {
   let isPaused = false;
   let messageTriggered = false;
   let lastPhraseStep = -1;
+  let phraseSwapTimer = 0;
   let resizeTimer = 0;
 
-  const governor = new FpsGovernor(activeTier, (updatedTier) => {
+  const governor = new FpsGovernor(activeTier, (updatedTier, stepLevel) => {
     activeTier = { ...updatedTier };
-    glitter.setBudget(activeTier.glitterStars, activeTier.goldDust);
+    glitter.additive = stepLevel === 0;
+    glitter.setBudget(activeTier.glitterStars, Math.max(4, Math.round(activeTier.goldDust * 0.5)));
+    backDust.setBudget(0, stepLevel >= 2 ? 0 : Math.max(5, Math.round(activeTier.goldDust * 0.6)));
     if (flowers.length > activeTier.flowerCount) {
       flowers = flowers.slice(0, activeTier.flowerCount);
     }
     const desiredDpr = Math.min(window.devicePixelRatio || 1, activeTier.maxDpr);
-    if (Math.abs(desiredDpr - dpr) > 0.15) {
+    if (Math.abs(desiredDpr - dpr) > 0.05) {
       resizeCanvas(false);
     }
   });
@@ -106,24 +126,23 @@ export function startGarden({ languages, initialTier }) {
   };
 
   function computeLayout() {
-    // Keep the ribbon knot high enough to show long crossed green stems below & tall stems above
     const anchorX = width * 0.5;
-    const ribbonY = height * 0.80;
-    const availH = Math.max(210, height - 125);
-    const span = Math.min(width * 0.96, availH * 1.15);
-    const scaleFactor = Math.max(0.56, Math.min(1.16, Math.min(width / 430, availH / 370)));
+    const ribbonY = height * 0.83;
+    const availH = Math.max(195, height - 150);
+    const span = Math.min(width * 0.96, availH * 1.22);
+    const scaleFactor = Math.max(0.55, Math.min(1.24, Math.min(width / 415, availH / 335)));
+    ribbonPos = { x: anchorX, y: ribbonY };
 
     const count = Math.min(activeTier.flowerCount, BOUQUET_BLUEPRINT.length);
     flowers = BOUQUET_BLUEPRINT.slice(0, count).map((bp, i) => {
-      const headX = anchorX + bp.dx * span * 1.05;
-      const headY = ribbonY + bp.dy * availH * 0.92;
-      // Stems extend below the ribbon tie like a hand-held bouquet!
+      const headX = anchorX + bp.dx * span * 1.06;
+      const headY = ribbonY + bp.dy * availH * 0.90;
       const base = {
-        x: anchorX - bp.dx * 48,
-        y: Math.min(height - 10, ribbonY + 42 + (i % 3) * 6),
+        x: anchorX - bp.dx * 46,
+        y: Math.min(height - 8, ribbonY + 42 + (i % 3) * 6),
       };
       const ctrl = {
-        x: anchorX + bp.dx * span * 0.25 + bp.stemCurve * span * 0.5,
+        x: anchorX + bp.dx * span * 0.24 + bp.stemCurve * span * 0.5,
         y: (ribbonY + headY) * 0.52,
       };
 
@@ -132,34 +151,44 @@ export function startGarden({ languages, initialTier }) {
           ? [
               { at: 0.34, side: 1 },
               { at: 0.56, side: -1 },
-              { at: 0.74, side: 1 },
+              { at: 0.75, side: 1 },
             ]
           : null;
 
       return {
         index: i,
         type: bp.type,
+        variant: bp.variant,
         bud: bp.bud,
+        back: bp.back,
         delay: activeTier.reducedMotion ? i * 0.08 : bp.delay,
         radius: bp.radius * scaleFactor,
         rot: bp.rot,
         swayPhase: i * 0.85,
         swayAmp: (2.2 + (i % 3) * 1.1) * scaleFactor,
-        ribbonPos: { x: anchorX, y: ribbonY },
         stem: {
           base,
           ctrl,
           head: { x: headX, y: headY },
-          thickness: (bp.type === 'rose' ? 4.1 : 3.6) * scaleFactor,
+          thickness: (bp.type === 'rose' ? 4.0 : 3.5) * scaleFactor,
           spriteScale: atlas.scale,
           thorns,
           leaves: [
-            { at: 0.38, angle: -0.78, scale: 0.42 * scaleFactor },
-            { at: 0.62, angle: 0.74, scale: 0.38 * scaleFactor },
+            { at: 0.36, angle: -0.78, scale: 0.36 * scaleFactor },
+            { at: 0.62, angle: 0.74, scale: 0.34 * scaleFactor },
           ],
         },
       };
     });
+
+    const breathCount = activeTier.name === 'low' ? 5 : BABYS_BREATH.length;
+    breathNodes = BABYS_BREATH.slice(0, breathCount).map(([bx, by], idx) => ({
+      x: anchorX + bx * span * 1.05,
+      y: ribbonY + by * availH * 0.90,
+      phase: idx * 1.1,
+      delay: activeTier.reducedMotion ? 0.5 : 3.8 + idx * 0.2,
+      scale: scaleFactor,
+    }));
   }
 
   function resizeCanvas(relayout = true) {
@@ -171,45 +200,117 @@ export function startGarden({ languages, initialTier }) {
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     glitter.resize(width, height);
+    backDust.resize(width, height);
     if (relayout) computeLayout();
   }
 
-  function drawBouquetRibbon(rx, ry, alpha) {
+  function drawBouquetBow(rx, ry, alpha) {
     if (alpha <= 0.02) return;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(rx, ry);
 
-    // Champagne-gold satin tie wrapping the green stems
-    const grad = ctx.createLinearGradient(-22, -6, 22, 8);
-    grad.addColorStop(0, '#9e7214');
-    grad.addColorStop(0.5, '#f9ecc4');
-    grad.addColorStop(1, '#c59b27');
-    ctx.fillStyle = grad;
+    // Satin gold wrap band around stems
+    const bandGrad = ctx.createLinearGradient(-20, -6, 20, 6);
+    bandGrad.addColorStop(0, '#9e7214');
+    bandGrad.addColorStop(0.5, '#f9ecc4');
+    bandGrad.addColorStop(1, '#c59b27');
+    ctx.fillStyle = bandGrad;
     ctx.beginPath();
     ctx.roundRect(-18, -5, 36, 10, 5);
     ctx.fill();
 
-    // Flowing satin ribbon tails
-    ctx.strokeStyle = 'rgba(246, 231, 189, 0.85)';
-    ctx.lineWidth = 2.4;
+    // Left & right looped satin bow ears
+    const drawEar = (dir) => {
+      ctx.save();
+      ctx.scale(dir, 1);
+      const earGrad = ctx.createLinearGradient(4, -10, 34, 8);
+      earGrad.addColorStop(0, '#b4861c');
+      earGrad.addColorStop(0.55, '#f9ecc4');
+      earGrad.addColorStop(1, '#d4af37');
+      ctx.fillStyle = earGrad;
+      ctx.strokeStyle = 'rgba(255, 246, 214, 0.72)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(4, 0);
+      ctx.bezierCurveTo(14, -17, 34, -13, 30, 1);
+      ctx.bezierCurveTo(28, 12, 12, 9, 4, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    };
+    drawEar(-1);
+    drawEar(1);
+
+    // Flowing ribbon tails
+    ctx.strokeStyle = 'rgba(246, 231, 189, 0.88)';
+    ctx.lineWidth = 2.6;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(-6, 5);
-    ctx.quadraticCurveTo(-18, 18, -26, 34);
-    ctx.moveTo(6, 5);
-    ctx.quadraticCurveTo(18, 18, 26, 34);
+    ctx.moveTo(-5, 4);
+    ctx.quadraticCurveTo(-18, 18, -26, 36);
+    ctx.moveTo(5, 4);
+    ctx.quadraticCurveTo(18, 18, 26, 36);
     ctx.stroke();
+
+    // Center satin knot
+    const knotGrad = ctx.createRadialGradient(-1, -1, 1, 0, 0, 8);
+    knotGrad.addColorStop(0, '#fff7dc');
+    knotGrad.addColorStop(0.6, '#d4af37');
+    knotGrad.addColorStop(1, '#8c620f');
+    ctx.fillStyle = knotGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 7.5, 6.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawBabysBreath(tSec) {
+    if (!breathNodes.length) return;
+    ctx.save();
+    for (const b of breathNodes) {
+      const p = easeOutCubic((sceneElapsed - b.delay) / 0.8);
+      if (p <= 0.02) continue;
+
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.globalAlpha = p * 0.88;
+
+      const dots = [
+        [0, 0, 3.1],
+        [-7 * b.scale, -5 * b.scale, 2.3],
+        [7 * b.scale, -4 * b.scale, 2.4],
+        [3 * b.scale, 6 * b.scale, 2.0],
+      ];
+      for (let i = 0; i < dots.length; i++) {
+        const [dx, dy, r] = dots[i];
+        ctx.fillStyle = '#f8fbff';
+        ctx.beginPath();
+        ctx.arc(dx, dy, r * b.scale * p, 0, Math.PI * 2);
+        ctx.fill();
+
+        const tw = 0.35 + 0.65 * Math.sin(tSec * 2.4 + b.phase + i);
+        if (tw > 0.55) {
+          ctx.globalAlpha = (tw - 0.55) * 1.6 * p;
+          ctx.drawImage(textures.goldDust, dx - 6, dy - 6, 12, 12);
+          ctx.globalAlpha = p * 0.88;
+        }
+      }
+      ctx.restore();
+    }
     ctx.restore();
   }
 
   function resetSequence() {
+    clearTimeout(phraseSwapTimer);
     sceneElapsed = 0;
     messageTriggered = false;
     lastPhraseStep = -1;
     messageCtrl.reset();
     floatBox.classList.remove('is-visible');
-    updateLanguageCounter(0, languages.length);
+    showLanguageBanner();
   }
 
   function updateHudTimeline() {
@@ -222,30 +323,25 @@ export function startGarden({ languages, initialTier }) {
       introOverlay.classList.remove('is-visible');
     }
 
-    const countStart = reduced ? 0.3 : 1.4;
-    const countSpan = reduced ? 1.0 : 6.0;
-    if (sceneElapsed > countStart) {
-      const ratio = Math.min(1, (sceneElapsed - countStart) / countSpan);
-      const val = Math.max(1, Math.round(easeOutCubic(ratio) * languages.length));
-      updateLanguageCounter(val, languages.length);
-    }
-
-    if (!reduced && sceneElapsed > 2.0) {
-      const step = Math.floor((sceneElapsed - 2.0) / 2.6);
+    // Cycle floating language aura starting strictly in fixed order:
+    // English -> Hindi -> Rajasthani dialects -> rest of the world!
+    if (!reduced && sceneElapsed > 1.4) {
+      const step = Math.floor((sceneElapsed - 1.4) / 2.6);
       if (step !== lastPhraseStep) {
         lastPhraseStep = step;
-        const entry = languages[(step * 7) % languages.length];
+        const idx = step < 6 ? step : 6 + (((step - 6) * 11) % Math.max(1, languages.length - 6));
+        const entry = languages[idx % languages.length];
         floatBox.classList.remove('is-visible');
-        setTimeout(() => {
-          if (!floatBox) return;
+        clearTimeout(phraseSwapTimer);
+        phraseSwapTimer = setTimeout(() => {
           floatNative.textContent = entry.text;
           floatLang.textContent = entry.lang;
           floatBox.classList.add('is-visible');
-        }, 180);
+        }, 160);
       }
     }
 
-    const letterAt = reduced ? 1.35 : 7.0;
+    const letterAt = reduced ? 1.35 : 6.8;
     if (!messageTriggered && sceneElapsed >= letterAt) {
       messageTriggered = true;
       messageCtrl.reveal(reduced);
@@ -270,16 +366,20 @@ export function startGarden({ languages, initialTier }) {
 
     ctx.clearRect(0, 0, width, height);
 
-    glitter.update(dt, sceneElapsed);
-    glitter.draw(ctx);
+    // 1. Subtle gold dust rising behind the flowers
+    backDust.update(dt, sceneElapsed);
+    backDust.draw(ctx);
 
-    const stemDur = activeTier.reducedMotion ? 0.45 : 1.2;
-    const bloomDur = activeTier.reducedMotion ? 0.55 : 1.6;
+    const stemDur = activeTier.reducedMotion ? 0.45 : 1.15;
+    const bloomDur = activeTier.reducedMotion ? 0.55 : 1.55;
 
     ctx.save();
-    ctx.translate(parallaxX, parallaxY);
+    // Slight natural florist tilt around the ribbon knot
+    ctx.translate(ribbonPos.x + parallaxX, ribbonPos.y + parallaxY);
+    ctx.rotate(0.035);
+    ctx.translate(-ribbonPos.x, -ribbonPos.y);
 
-    // Draw green botanical stems & leaves first
+    // 2. Draw green stems & 5-leaflet rose leaves
     const tips = [];
     for (let i = 0; i < flowers.length; i++) {
       const f = flowers[i];
@@ -291,26 +391,29 @@ export function startGarden({ languages, initialTier }) {
       const stemProg = Math.min(1, localT / stemDur);
       const sway =
         activeTier.swayEnabled && !activeTier.reducedMotion
-          ? Math.sin(sceneElapsed * 1.1 + f.swayPhase) * f.swayAmp * stemProg
+          ? Math.sin(sceneElapsed * 1.05 + f.swayPhase) * f.swayAmp * stemProg
           : 0;
       const leafSprite = f.type === 'rose' ? atlas.roseLeaf : atlas.lilyLeaf;
       const tip = drawGrowingStem(ctx, f.stem, leafSprite, easeOutCubic(stemProg), sway);
       tips.push({ tip, sway });
     }
 
-    // Draw satin ribbon wrap around the gathered green stems
+    // 3. Baby's-breath filler dots behind hero blooms
+    drawBabysBreath(sceneElapsed);
+
+    // 4. Satin gold bow around gathered stems
     if (flowers.length) {
       const firstStemProg = Math.min(1, Math.max(0, (sceneElapsed - flowers[0].delay) / stemDur));
-      drawBouquetRibbon(flowers[0].ribbonPos.x, flowers[0].ribbonPos.y, firstStemProg);
+      drawBouquetBow(ribbonPos.x, ribbonPos.y, firstStemProg);
     }
 
-    // Draw flower heads (back-to-front so foreground hero rose & pink lily stand crisp)
-    for (let i = flowers.length - 1; i >= 0; i--) {
-      const f = flowers[i];
-      const info = tips[i];
+    // 5. Supporting background blooms first, then dominant foreground roses
+    const drawOrder = [...flowers].sort((a, b) => (a.back === b.back ? b.index - a.index : a.back ? -1 : 1));
+    for (const f of drawOrder) {
+      const info = tips[f.index];
       if (!info) continue;
       const localT = sceneElapsed - f.delay;
-      const bloomStart = stemDur * 0.62;
+      const bloomStart = stemDur * 0.58;
       if (localT <= bloomStart) continue;
 
       const bloomProg = Math.min(1, (localT - bloomStart) / bloomDur);
@@ -324,10 +427,11 @@ export function startGarden({ languages, initialTier }) {
           info.tip.y,
           f.radius,
           bloomProg,
-          f.rot + swayAngle
+          f.rot + swayAngle,
+          f.variant
         );
       } else {
-        drawPinkLily(
+        drawLily(
           ctx,
           atlas,
           textures.blueHalo,
@@ -343,6 +447,9 @@ export function startGarden({ languages, initialTier }) {
 
     ctx.restore();
 
+    // 6. Foreground twinkling stars & touch bursts
+    glitter.update(dt, sceneElapsed);
+    glitter.draw(ctx);
     burst.update(dt);
     burst.draw(ctx, width);
 

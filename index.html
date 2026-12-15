@@ -120,7 +120,7 @@
         <header class="garden-hud">
           <div id="lang-counter" class="lang-counter" aria-live="polite">
             <span class="counter-dot" aria-hidden="true"></span>
-            <span id="lang-counter-text">I love you, Arushi, in <strong id="lang-count-num">0</strong> languages</span>
+            <span id="lang-counter-text">I love you, Arushi, in languages from all over the world</span>
           </div>
 
           <div class="hud-actions">
@@ -128,11 +128,15 @@
               id="music-btn"
               class="icon-pill-btn"
               type="button"
-              aria-label="Tap to hear music"
+              aria-label="Music is off. Tap to play music"
               aria-pressed="false"
             >
-              <span class="music-icon" aria-hidden="true">♪</span>
-              <span class="music-label" data-compact="true">Music</span>
+              <svg class="music-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path class="wave-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+                <path class="wave-off" d="M22 9l-6 6M16 9l6 6" />
+              </svg>
+              <span class="music-label" data-compact="true">Off</span>
             </button>
           </div>
         </header>
@@ -186,6 +190,17 @@
 
         <!-- Heartfelt Message & Finale Card -->
         <article id="letter-card" class="letter-card" aria-label="Heartfelt message for Arushi" hidden>
+          <div class="letter-top-row">
+            <button
+              id="skip-typing-btn"
+              class="skip-typing-btn"
+              type="button"
+              aria-label="Skip typing animation"
+              hidden
+            >
+              Skip animation ›
+            </button>
+          </div>
           <div id="letter-lines" class="letter-lines" aria-live="polite"></div>
           <p id="letter-signature" class="letter-signature"></p>
 

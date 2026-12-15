@@ -33,46 +33,48 @@ export function drawGrowingStem(ctx, stemSpec, leafSprite, progress, swayOffset 
   const p1 = { x: stemSpec.ctrl.x + swayOffset * 0.45, y: stemSpec.ctrl.y };
   const p2 = { x: stemSpec.head.x + swayOffset, y: stemSpec.head.y };
 
-  const steps = 24;
-  const maxStep = Math.max(1, Math.ceil(steps * p));
-  const points = [];
-  for (let i = 0; i <= maxStep; i++) {
-    const t = Math.min(p, i / steps);
-    points.push(evalQuad(p0, p1, p2, t));
-  }
   const tip = evalQuad(p0, p1, p2, p);
 
   ctx.save();
-  // Rich natural green stem shading
+  // Deep teal-green botanical stem shading
   const grad = ctx.createLinearGradient(p0.x, p0.y, p2.x, p2.y);
-  grad.addColorStop(0, '#143819');
-  grad.addColorStop(0.5, '#26612d');
-  grad.addColorStop(1, '#4c944c');
+  grad.addColorStop(0, '#0d2b24');
+  grad.addColorStop(0.5, '#1b5444');
+  grad.addColorStop(1, '#3b8869');
 
   ctx.strokeStyle = grad;
   ctx.lineWidth = stemSpec.thickness || 4.0;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(points[0].x, points[0].y);
-  for (let i = 1; i < points.length; i++) {
-    ctx.lineTo(points[i].x, points[i].y);
+  ctx.moveTo(p0.x, p0.y);
+  if (p >= 0.99) {
+    ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+  } else {
+    const steps = 16;
+    const maxStep = Math.max(1, Math.ceil(steps * p));
+    for (let i = 1; i <= maxStep; i++) {
+      const pt = evalQuad(p0, p1, p2, Math.min(p, i / steps));
+      ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.lineTo(tip.x, tip.y);
   }
-  ctx.lineTo(tip.x, tip.y);
   ctx.stroke();
 
   // Subtle sunlit specular highlight along left side of green stem
-  ctx.strokeStyle = 'rgba(187, 247, 208, 0.28)';
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.3)';
   ctx.lineWidth = Math.max(1, (stemSpec.thickness || 4) * 0.28);
   ctx.beginPath();
-  ctx.moveTo(points[0].x - 0.8, points[0].y);
-  for (let i = 1; i < points.length; i++) {
-    ctx.lineTo(points[i].x - 0.8, points[i].y);
+  ctx.moveTo(p0.x - 0.8, p0.y);
+  if (p >= 0.99) {
+    ctx.quadraticCurveTo(p1.x - 0.8, p1.y, p2.x - 0.8, p2.y);
+  } else {
+    ctx.lineTo(tip.x - 0.8, tip.y);
   }
   ctx.stroke();
 
   // Optional tiny rose thorns along stem
   if (stemSpec.thorns) {
-    ctx.fillStyle = '#2b5e2d';
+    ctx.fillStyle = '#205947';
     for (const th of stemSpec.thorns) {
       if (p < th.at) continue;
       const pos = evalQuad(p0, p1, p2, th.at);

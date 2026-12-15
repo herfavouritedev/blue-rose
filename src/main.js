@@ -53,7 +53,7 @@ async function enterGarden() {
   ]);
 
   if (document.fonts?.ready) {
-    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 450))]);
   }
 
   startGarden({
