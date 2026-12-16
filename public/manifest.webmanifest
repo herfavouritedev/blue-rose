@@ -1,7 +1,7 @@
 {
-  "name": "Arushi's Blue Garden",
+  "name": "Royal Blue Garden",
   "short_name": "For My Queen",
-  "description": "A private blue rose & lily garden crafted for Arushi.",
+  "description": "A private royal blue rose & lily garden.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

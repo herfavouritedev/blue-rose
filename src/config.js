@@ -1,10 +1,9 @@
 /**
- * Central personal configuration for Arushi's Blue Garden.
- * Edit names, dates, messages, lily palette, gallery photos, audio, or password hash here.
+ * Central personal configuration for the Royal Blue Garden.
+ * Edit dates, messages, lily palette, gallery photos, audio, or password hash here.
  */
 export const CONFIG = {
-  herName: 'Arushi',
-  signature: '— Kishan',
+  signature: '— herfavouritedev',
 
   // ISO date of when it all began (YYYY-MM-DD)
   anniversaryDate: '2024-03-19',
@@ -24,12 +23,12 @@ export const CONFIG = {
     wrongHint: 'Hint: the day it all began 💙',
   },
 
-  introLine: 'Arushi, this is for you...',
+  introLine: 'This is for you...',
 
-  // Heartfelt letter lines (exact intended meaning & warmth)
+  // Heartfelt letter lines
   heartfeltLines: [
     'Thank you for showing me all your love and for trusting me to be your partner.',
-    'You are so beautiful, Arushi, and I never want to lose you, in any condition.',
+    'You are so beautiful, and I never want to lose you, in any condition.',
     'This was made specially for you, because you love blue roses and lilies.',
     'Forever yours. 💙',
   ],
@@ -37,7 +36,7 @@ export const CONFIG = {
   closingLine: 'A special gift for you, my honey',
 
   // Revealed when tapping the royal crown 3 times
-  crownSecret: 'You are my forever, my Queen Arushi. Every heartbeat belongs to you. 💙',
+  crownSecret: 'You are my forever, my Queen. Every heartbeat belongs to you. 💙',
 
   // Artist spotlight & links
   artist: {
@@ -50,13 +49,13 @@ export const CONFIG = {
 
   // Photos placed in public/ (gracefully hides gallery if folder/images are absent)
   photos: [
-    { src: './img1.jpg', alt: 'Arushi portrait 1' },
-    { src: './img2.jpg', alt: 'Arushi portrait 2' },
-    { src: './img3.jpg', alt: 'Arushi portrait 3' },
-    { src: './img4.jpg', alt: 'Arushi portrait 4' },
-    { src: './img5.jpg', alt: 'Arushi portrait 5' },
-    { src: './img6.jpg', alt: 'Arushi portrait 6' },
-    { src: './img7.jpg', alt: 'Arushi portrait 7' },
+    { src: './img1.jpg', alt: 'Royal portrait 1' },
+    { src: './img2.jpg', alt: 'Royal portrait 2' },
+    { src: './img3.jpg', alt: 'Royal portrait 3' },
+    { src: './img4.jpg', alt: 'Royal portrait 4' },
+    { src: './img5.jpg', alt: 'Royal portrait 5' },
+    { src: './img6.jpg', alt: 'Royal portrait 6' },
+    { src: './img7.jpg', alt: 'Royal portrait 7' },
   ],
 
   // User-supplied music file in public/audio/music.mp3 (plays on repeat when toggled on)

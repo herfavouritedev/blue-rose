@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arushi-garden-v1';
+const CACHE_NAME = 'royal-garden-v2';
 const CORE_URLS = ['./', './index.html', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', (event) => {

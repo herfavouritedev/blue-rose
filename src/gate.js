@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import { createSparkleTextures, GlitterField } from './fx/glitter.js';
 
-const SESSION_KEY = 'arushi_garden_unlocked_v1';
+const SESSION_KEY = 'royal_garden_unlocked_v1';
 
 export function isSessionUnlocked() {
   try {

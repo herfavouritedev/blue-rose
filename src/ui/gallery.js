@@ -36,7 +36,7 @@ export function initPhotoGallery() {
   function openZoom(src, alt, triggerEl) {
     lastTriggerEl = triggerEl;
     lightboxImg.src = src;
-    lightboxImg.alt = alt || 'Zoomed photo of Arushi';
+    lightboxImg.alt = alt || 'Zoomed royal portrait';
     lightbox.hidden = false;
     requestAnimationFrame(() => {
       lightbox.classList.add('is-open');
@@ -79,7 +79,7 @@ export function initPhotoGallery() {
     img.loading = 'lazy';
     img.decoding = 'async';
     img.src = item.src;
-    img.alt = item.alt || `Arushi ${idx + 1}`;
+    img.alt = item.alt || `Royal portrait ${idx + 1}`;
     img.addEventListener('error', () => {
       btn.remove();
       remaining--;

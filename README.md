@@ -1,10 +1,10 @@
-# Arushi's Blue Garden 💙
+# Royal Blue Garden 💙
 
-A private, glittery-black & royal-gold romantic garden where sculpted 3/4 velvet blue roses and white ice-blue lilies grow live on green stems, subtly woven with **"I love you, Arushi"** across languages from all over the world.
+A private, glittery-black & royal-gold romantic garden where realistic 3/4 velvet blue roses and white ice-blue lilies grow live on green stems, subtly woven with **"I love you"** across languages from all over the world.
 
 ## Customizing Personal Content
 
-- **Names, Dates, Messages, Lily Colour (`white` | `pink`), Artist Links & Password**: Edit [`src/config.js`](src/config.js).
+- **Dates, Messages, Lily Colour (`white` | `pink`), Artist Links & Password**: Edit [`src/config.js`](src/config.js).
   - To change the secret numeric password, compute its SHA-256 hash:
     ```bash
     node -e "console.log(require('crypto').createHash('sha256').update('NEWDIGITS').digest('hex'))"

@@ -1,230 +1,1142 @@
 [
-  { "lang": "English", "text": "I love you, Arushi", "latin": "I love you, Arushi" },
-  { "lang": "Hindi", "text": "मैं तुमसे प्यार करता हूँ, आरुषि", "latin": "Main tumse pyaar karta hoon, Arushi" },
-  { "lang": "Rajasthani (Dhundhari - Jaipur)", "text": "म्हूँ थार सूं घणो प्यार करूँ छूँ, आरुषि", "latin": "Mhun thar su ghano pyaar karun chhun, Arushi" },
-  { "lang": "Rajasthani (Marwari)", "text": "म्हूँ थानै घणो प्यार करूँ हूँ, आरुषि", "latin": "Mhun thane ghano pyaar karun hun, Arushi" },
-  { "lang": "Rajasthani (Mewari)", "text": "म्हूँ थार सूं प्रेम करूँ छूँ, आरुषि", "latin": "Mhun thar su prem karun chhun, Arushi" },
-  { "lang": "Rajasthani (Shekhawati)", "text": "म्हूँ थार सूं घणो प्यार करूँ सूं, आरुषि", "latin": "Mhun thar su ghano pyaar karun sun, Arushi" },
-  { "lang": "Haryanvi", "text": "मैं तन्ने घणा प्यार करूँ सूं, आरुषि", "latin": "Main tanne ghana pyaar karun sun, Arushi" },
-  { "lang": "Punjabi", "text": "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ, ਆਰੁਸ਼ੀ", "latin": "Main tainu pyaar karda haan, Arushi" },
-  { "lang": "Punjabi (Shahmukhi)", "text": "میں تینوں پیار کردا ہاں، آروشی", "latin": "Main tainu pyaar karda haan, Arushi" },
-  { "lang": "Urdu", "text": "میں تم سے پیار کرتا ہوں، آروشی", "latin": "Main tum se pyaar karta hoon, Arushi" },
-  { "lang": "Bengali", "text": "আমি তোমায় ভালোবাসি, আরুষি", "latin": "Ami tomay bhalobashi, Arushi" },
-  { "lang": "Tamil", "text": "நான் உன்னை காதலிக்கிறேன், ஆருஷி", "latin": "Naan unnai kaadhalikkiren, Arushi" },
-  { "lang": "Telugu", "text": "నేను నిన్ను ప్రేమిస్తున్నాను, ఆరుషి", "latin": "Nenu ninnu premistunnanu, Arushi" },
-  { "lang": "Marathi", "text": "माझं तुझ्यावर प्रेम आहे, आरुषि", "latin": "Majha tujhyavar prem aahe, Arushi" },
-  { "lang": "Gujarati", "text": "હું તને પ્રેમ કરું છું, આરુષિ", "latin": "Hu tane prem karu chu, Arushi" },
-  { "lang": "Kannada", "text": "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ, ಆರುಷಿ", "latin": "Naanu ninnannu preetisuttene, Arushi" },
-  { "lang": "Malayalam", "text": "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു, ആരുഷി", "latin": "Njaan ninne snehikkunnu, Arushi" },
-  { "lang": "Odia", "text": "ମୁଁ ତୁମକୁ ଭଲ ପାଏ, ଆରୁଷି", "latin": "Mu tumaku bhala pae, Arushi" },
-  { "lang": "Assamese", "text": "মই তোমাক ভাল পাওঁ, আৰুষি", "latin": "Moi tomak bhal pao, Arushi" },
-  { "lang": "Nepali", "text": "म तिमीलाई माया गर्छु, आरुषि", "latin": "Ma timilai maya garchhu, Arushi" },
-  { "lang": "Bhojpuri", "text": "हम तोहरा से प्यार करेनी, आरुषि", "latin": "Ham tohra se pyaar kareni, Arushi" },
-  { "lang": "Maithili", "text": "हम अहाँ सँ प्रेम करैत छी, आरुषि", "latin": "Ham ahan san prem karait chhi, Arushi" },
-  { "lang": "Sindhi", "text": "مان توهان سان پيار ڪندو آهيان، آروشي", "latin": "Maan tawhan saan pyaar kando aahyan, Arushi" },
-  { "lang": "Konkani", "text": "हांव तुजेर मोग करतां, आरुषि", "latin": "Hanv tujer mog kartam, Arushi" },
-  { "lang": "Sanskrit", "text": "अहं त्वयि स्निह्यामि, आरुषि", "latin": "Aham tvayi snihyami, Arushi" },
-  { "lang": "Dogri", "text": "मैं तुंदा प्यार करदां, आरुषि", "latin": "Main tunda pyaar kardan, Arushi" },
-  { "lang": "Awadhi", "text": "हम तोहसे प्यार करित हन, आरुषि", "latin": "Ham tohse pyaar karit han, Arushi" },
-  { "lang": "Braj Bhasha", "text": "हौं तुमसों प्यार करत हौं, आरुषि", "latin": "Haun tumson pyaar karat haun, Arushi" },
-  { "lang": "Bundeli", "text": "मैं तुमसे प्यार करत हों, आरुषि", "latin": "Main tumse pyaar karat hon, Arushi" },
-  { "lang": "Chhattisgarhi", "text": "मैं तोला मया करथंव, आरुषि", "latin": "Main tola maya karthanv, Arushi" },
-  { "lang": "Garhwali", "text": "मैं त्वेसे माया करदू, आरुषि", "latin": "Main twese maya kardu, Arushi" },
-  { "lang": "Kumaoni", "text": "मैं त्वेके प्यार करनूं, आरुषि", "latin": "Main tweke pyaar karnu, Arushi" },
-  { "lang": "Magahi", "text": "हम तोरा से प्यार कर हियौ, आरुषि", "latin": "Ham tora se pyaar kar hiyau, Arushi" },
-  { "lang": "Tulu", "text": "ಯಾನ್ ನಿನ್ನನ್ ಪ್ರೀತಿ ಮಲ್ಪುವೆ, ಆರುಷಿ", "latin": "Yaan ninnan preeti malpuve, Arushi" },
-  { "lang": "French", "text": "Je t'aime, Arushi", "latin": "Je t'aime, Arushi" },
-  { "lang": "Spanish", "text": "Te amo, Arushi", "latin": "Te amo, Arushi" },
-  { "lang": "Italian", "text": "Ti amo, Arushi", "latin": "Ti amo, Arushi" },
-  { "lang": "Portuguese", "text": "Eu te amo, Arushi", "latin": "Eu te amo, Arushi" },
-  { "lang": "German", "text": "Ich liebe dich, Arushi", "latin": "Ich liebe dich, Arushi" },
-  { "lang": "Dutch", "text": "Ik hou van jou, Arushi", "latin": "Ik hou van jou, Arushi" },
-  { "lang": "Flemish", "text": "Ik zie u graag, Arushi", "latin": "Ik zie u graag, Arushi" },
-  { "lang": "Swedish", "text": "Jag älskar dig, Arushi", "latin": "Jag älskar dig, Arushi" },
-  { "lang": "Norwegian (Bokmål)", "text": "Jeg elsker deg, Arushi", "latin": "Jeg elsker deg, Arushi" },
-  { "lang": "Norwegian (Nynorsk)", "text": "Eg elskar deg, Arushi", "latin": "Eg elskar deg, Arushi" },
-  { "lang": "Danish", "text": "Jeg elsker dig, Arushi", "latin": "Jeg elsker dig, Arushi" },
-  { "lang": "Finnish", "text": "Minä rakastan sinua, Arushi", "latin": "Minä rakastan sinua, Arushi" },
-  { "lang": "Icelandic", "text": "Ég elska þig, Arushi", "latin": "Ég elska þig, Arushi" },
-  { "lang": "Faroese", "text": "Eg elski teg, Arushi", "latin": "Eg elski teg, Arushi" },
-  { "lang": "Irish", "text": "Tá grá agam duit, Arushi", "latin": "Tá grá agam duit, Arushi" },
-  { "lang": "Welsh", "text": "Rwy'n dy garu di, Arushi", "latin": "Rwy'n dy garu di, Arushi" },
-  { "lang": "Scottish Gaelic", "text": "Tha gaol agam ort, Arushi", "latin": "Tha gaol agam ort, Arushi" },
-  { "lang": "Scots", "text": "A loe ye, Arushi", "latin": "A loe ye, Arushi" },
-  { "lang": "Manx", "text": "Ta graih aym ort, Arushi", "latin": "Ta graih aym ort, Arushi" },
-  { "lang": "Breton", "text": "Da garout a ran, Arushi", "latin": "Da garout a ran, Arushi" },
-  { "lang": "Cornish", "text": "My a'th kar, Arushi", "latin": "My a'th kar, Arushi" },
-  { "lang": "Latin", "text": "Te amo, Arushi", "latin": "Te amo, Arushi" },
-  { "lang": "Catalan", "text": "T'estimo, Arushi", "latin": "T'estimo, Arushi" },
-  { "lang": "Valencian", "text": "T'estime, Arushi", "latin": "T'estime, Arushi" },
-  { "lang": "Galician", "text": "Ámote, Arushi", "latin": "Ámote, Arushi" },
-  { "lang": "Asturian", "text": "Quiérote, Arushi", "latin": "Quiérote, Arushi" },
-  { "lang": "Aragonese", "text": "T'estimo, Arushi", "latin": "T'estimo, Arushi" },
-  { "lang": "Basque", "text": "Maite zaitut, Arushi", "latin": "Maite zaitut, Arushi" },
-  { "lang": "Occitan", "text": "T'aimi, Arushi", "latin": "T'aimi, Arushi" },
-  { "lang": "Corsican", "text": "Ti tengu caru, Arushi", "latin": "Ti tengu caru, Arushi" },
-  { "lang": "Sardinian", "text": "T'amo, Arushi", "latin": "T'amo, Arushi" },
-  { "lang": "Sicilian", "text": "Ti vogghiu beni, Arushi", "latin": "Ti vogghiu beni, Arushi" },
-  { "lang": "Neapolitan", "text": "Te voglio bene assaje, Arushi", "latin": "Te voglio bene assaje, Arushi" },
-  { "lang": "Venetian", "text": "Te vojo ben, Arushi", "latin": "Te vojo ben, Arushi" },
-  { "lang": "Lombard", "text": "Te voeuri ben, Arushi", "latin": "Te voeuri ben, Arushi" },
-  { "lang": "Piedmontese", "text": "It veuj bin, Arushi", "latin": "It veuj bin, Arushi" },
-  { "lang": "Friulian", "text": "Ti vuei ben, Arushi", "latin": "Ti vuei ben, Arushi" },
-  { "lang": "Maltese", "text": "Inħobbok, Arushi", "latin": "Inħobbok, Arushi" },
-  { "lang": "Romanian", "text": "Te iubesc, Arushi", "latin": "Te iubesc, Arushi" },
-  { "lang": "Aromanian", "text": "Ti voi, Arushi", "latin": "Ti voi, Arushi" },
-  { "lang": "Polish", "text": "Kocham cię, Arushi", "latin": "Kocham cię, Arushi" },
-  { "lang": "Kashubian", "text": "Jô ce kochóm, Arushi", "latin": "Jô ce kochóm, Arushi" },
-  { "lang": "Silesian", "text": "Przaja ci, Arushi", "latin": "Przaja ci, Arushi" },
-  { "lang": "Czech", "text": "Miluji tě, Arushi", "latin": "Miluji tě, Arushi" },
-  { "lang": "Slovak", "text": "Ľúbim ťa, Arushi", "latin": "Ľúbim ťa, Arushi" },
-  { "lang": "Upper Sorbian", "text": "Mam ći rady, Arushi", "latin": "Mam ći rady, Arushi" },
-  { "lang": "Hungarian", "text": "Szeretlek, Arushi", "latin": "Szeretlek, Arushi" },
-  { "lang": "Croatian", "text": "Volim te, Arushi", "latin": "Volim te, Arushi" },
-  { "lang": "Bosnian", "text": "Volim te, Arushi", "latin": "Volim te, Arushi" },
-  { "lang": "Montenegrin", "text": "Volim te, Arushi", "latin": "Volim te, Arushi" },
-  { "lang": "Slovenian", "text": "Ljubim te, Arushi", "latin": "Ljubim te, Arushi" },
-  { "lang": "Estonian", "text": "Ma armastan sind, Arushi", "latin": "Ma armastan sind, Arushi" },
-  { "lang": "Võro", "text": "Ma armasta sinnu, Arushi", "latin": "Ma armasta sinnu, Arushi" },
-  { "lang": "Latvian", "text": "Es tevi mīlu, Arushi", "latin": "Es tevi mīlu, Arushi" },
-  { "lang": "Lithuanian", "text": "Aš tave myliu, Arushi", "latin": "Aš tave myliu, Arushi" },
-  { "lang": "Albanian", "text": "Të dua, Arushi", "latin": "Të dua, Arushi" },
-  { "lang": "Turkish", "text": "Seni seviyorum, Arushi", "latin": "Seni seviyorum, Arushi" },
-  { "lang": "Azerbaijani", "text": "Mən səni sevirəm, Arushi", "latin": "Mən səni sevirəm, Arushi" },
-  { "lang": "Gagauz", "text": "Bän seni severim, Arushi", "latin": "Bän seni severim, Arushi" },
-  { "lang": "Turkmen", "text": "Men seni söýýärin, Arushi", "latin": "Men seni söýýärin, Arushi" },
-  { "lang": "Uzbek", "text": "Men seni sevaman, Arushi", "latin": "Men seni sevaman, Arushi" },
-  { "lang": "Karakalpak", "text": "Men seni jaqsı kóremen, Arushi", "latin": "Men seni jaqsı kóremen, Arushi" },
-  { "lang": "Crimean Tatar", "text": "Men seni sevem, Arushi", "latin": "Men seni sevem, Arushi" },
-  { "lang": "Luxembourgish", "text": "Ech hunn dech gär, Arushi", "latin": "Ech hunn dech gär, Arushi" },
-  { "lang": "West Frisian", "text": "Ik hâld fan dy, Arushi", "latin": "Ik hâld fan dy, Arushi" },
-  { "lang": "North Frisian", "text": "Ik hääw de lief, Arushi", "latin": "Ik hääw de lief, Arushi" },
-  { "lang": "Low German", "text": "Ik heff di leev, Arushi", "latin": "Ik heff di leev, Arushi" },
-  { "lang": "Swiss German", "text": "Ich ha di gärn, Arushi", "latin": "Ich ha di gärn, Arushi" },
-  { "lang": "Bavarian", "text": "I hob di liab, Arushi", "latin": "I hob di liab, Arushi" },
-  { "lang": "Romansh", "text": "Jau hai gugent tai, Arushi", "latin": "Jau hai gugent tai, Arushi" },
-  { "lang": "Walloon", "text": "Dji t' voe voltî, Arushi", "latin": "Dji t' voe voltî, Arushi" },
-  { "lang": "Mirandese", "text": "You te amo, Arushi", "latin": "You te amo, Arushi" },
-  { "lang": "Greenlandic", "text": "Asavakkit, Arushi", "latin": "Asavakkit, Arushi" },
-  { "lang": "Northern Sámi", "text": "Mun ráhkistan du, Arushi", "latin": "Mun ráhkistan du, Arushi" },
-  { "lang": "Russian", "text": "Я люблю тебя, Аруши", "latin": "Ya lyublyu tebya, Arushi" },
-  { "lang": "Ukrainian", "text": "Я кохаю тебе, Аруші", "latin": "Ya kokhayu tebe, Arushi" },
-  { "lang": "Belarusian", "text": "Я кахаю цябе, Арушы", "latin": "Ya kakhayu tsyabe, Arushi" },
-  { "lang": "Rusyn", "text": "Я тя люблю, Аруші", "latin": "Ya tya lyublyu, Arushi" },
-  { "lang": "Bulgarian", "text": "Обичам те, Аруши", "latin": "Obicham te, Arushi" },
-  { "lang": "Serbian", "text": "Волим те, Аруши", "latin": "Volim te, Arushi" },
-  { "lang": "Macedonian", "text": "Те сакам, Аруши", "latin": "Te sakam, Arushi" },
-  { "lang": "Kazakh", "text": "Мен сені жақсы көремін, Аруши", "latin": "Men seni zhaqsy köremin, Arushi" },
-  { "lang": "Kyrgyz", "text": "Мен сени сүйөм, Аруши", "latin": "Men seni süyöm, Arushi" },
-  { "lang": "Mongolian", "text": "Би чамд хайртай, Аруши", "latin": "Bi chamd khairtai, Arushi" },
-  { "lang": "Buryat", "text": "Би шамда дуратайб, Аруши", "latin": "Bi shamda durataib, Arushi" },
-  { "lang": "Kalmyk", "text": "Би чамд дуртав, Аруши", "latin": "Bi chamd durtav, Arushi" },
-  { "lang": "Tajik", "text": "Ман туро дӯст медорам, Аруши", "latin": "Man turo dūst medoram, Arushi" },
-  { "lang": "Tatar", "text": "Мин сине яратам, Аруши", "latin": "Min sine yaratam, Arushi" },
-  { "lang": "Bashkir", "text": "Мин һине яратам, Аруши", "latin": "Min hine yaratam, Arushi" },
-  { "lang": "Chuvash", "text": "Эп сана юрататăп, Аруши", "latin": "Ep sana yuratatăp, Arushi" },
-  { "lang": "Yakut (Sakha)", "text": "Мин эйигин таптыыбын, Аруши", "latin": "Min eyigin taptyybyn, Arushi" },
-  { "lang": "Tuvan", "text": "Мен сеңээ ынак мен, Аруши", "latin": "Men sengee ynak men, Arushi" },
-  { "lang": "Chechen", "text": "Суна хьо дукха еза, Аруши", "latin": "Suna ho dukkha yeza, Arushi" },
-  { "lang": "Udmurt", "text": "Мон тонэ яратӥсько, Аруши", "latin": "Mon tone yaratisko, Arushi" },
-  { "lang": "Komi", "text": "Ме тэнӧ радейта, Аруши", "latin": "Me tenö radeita, Arushi" },
-  { "lang": "Mari", "text": "Мый тыйым йӧратем, Аруши", "latin": "Myy tyyym yöratem, Arushi" },
-  { "lang": "Ossetian", "text": "Æз дæ уарзын, Аруши", "latin": "Äz dä uarzyn, Arushi" },
-  { "lang": "Abkhaz", "text": "Сара бзиа бзбоит, Аруши", "latin": "Sara bzia bzboit, Arushi" },
-  { "lang": "Greek", "text": "Σ' αγαπώ, Αρούσι", "latin": "S' agapó, Arushi" },
-  { "lang": "Ancient Greek", "text": "Ἀγαπῶ σε, Ἀρούσι", "latin": "Agapō se, Arushi" },
-  { "lang": "Arabic", "text": "أحبكِ، أروشي", "latin": "Uhibbuki, Arushi" },
-  { "lang": "Egyptian Arabic", "text": "بحبك يا أروشي", "latin": "Bahebbik ya Arushi" },
-  { "lang": "Levantine Arabic", "text": "بحبّك يا أروشي", "latin": "Bhebbik ya Arushi" },
-  { "lang": "Moroccan Arabic", "text": "كنبغيك، أروشي", "latin": "Kanbghik, Arushi" },
-  { "lang": "Persian (Farsi)", "text": "دوستت دارم، آروشی", "latin": "Dooset daram, Arushi" },
-  { "lang": "Dari", "text": "دوستت دارم، آروشی", "latin": "Doostet daram, Arushi" },
-  { "lang": "Pashto", "text": "زه تا سره مینه لرم، آروشی", "latin": "Za ta sara meena laram, Arushi" },
-  { "lang": "Kurdish (Sorani)", "text": "خۆشم دەوێیت، ئاروشی", "latin": "Khoshm daweit, Arushi" },
-  { "lang": "Kurdish (Kurmanji)", "text": "Ez ji te hez dikim, Arushi", "latin": "Ez ji te hez dikim, Arushi" },
-  { "lang": "Balochi", "text": "من ترا دوست داراں، آروشی", "latin": "Man tara dost daran, Arushi" },
-  { "lang": "Uyghur", "text": "مەن سىزنى ياخشى كۆرىمەن، ئارۇشى", "latin": "Men sizni yaxshi körimen, Arushi" },
-  { "lang": "Hebrew", "text": "אני אוהב אותך, ארושי", "latin": "Ani ohev otakh, Arushi" },
-  { "lang": "Yiddish", "text": "איך האָב דיך ליב, אַרושי", "latin": "Ikh hob dikh lib, Arushi" },
-  { "lang": "Ladino", "text": "Te kero muncho, Arushi", "latin": "Te kero muncho, Arushi" },
-  { "lang": "Thai", "text": "ผมรักคุณ อารูชิ", "latin": "Phom rak khun, Arushi" },
-  { "lang": "Isan (Northeastern Thai)", "text": "ข่อยฮักเจ้า อารูชิ", "latin": "Khoi hak chao, Arushi" },
-  { "lang": "Chinese (Simplified)", "text": "我爱你，阿鲁希", "latin": "Wǒ ài nǐ, Arushi" },
-  { "lang": "Cantonese", "text": "我爱你，阿鲁希", "latin": "Ngóh oi néih, Arushi" },
-  { "lang": "Hokkien (Taiwanese Romanized)", "text": "Góa ài lí, Arushi", "latin": "Góa ài lí, Arushi" },
-  { "lang": "Japanese", "text": "愛してる、アルシ", "latin": "Aishiteru, Arushi" },
-  { "lang": "Okinawan", "text": "かなさんどー、アルシ", "latin": "Kanasando, Arushi" },
-  { "lang": "Korean", "text": "사랑해, 아루시", "latin": "Saranghae, Arushi" },
-  { "lang": "Indonesian", "text": "Aku cinta kamu, Arushi", "latin": "Aku cinta kamu, Arushi" },
-  { "lang": "Malay", "text": "Saya cinta padamu, Arushi", "latin": "Saya cinta padamu, Arushi" },
-  { "lang": "Javanese", "text": "Aku tresna marang sliramu, Arushi", "latin": "Aku tresna marang sliramu, Arushi" },
-  { "lang": "Sundanese", "text": "Abdi bogoh ka anjeun, Arushi", "latin": "Abdi bogoh ka anjeun, Arushi" },
-  { "lang": "Balinese", "text": "Tiang tresna kapining ragane, Arushi", "latin": "Tiang tresna kapining ragane, Arushi" },
-  { "lang": "Minangkabau", "text": "Denai cinto ka angku, Arushi", "latin": "Denai cinto ka angku, Arushi" },
-  { "lang": "Acehnese", "text": "Lon gaseh keu gata, Arushi", "latin": "Lon gaseh keu gata, Arushi" },
-  { "lang": "Tetum", "text": "Ha'u hadomi ó, Arushi", "latin": "Ha'u hadomi ó, Arushi" },
-  { "lang": "Tagalog (Filipino)", "text": "Mahal kita, Arushi", "latin": "Mahal kita, Arushi" },
-  { "lang": "Cebuano", "text": "Gihigugma tika, Arushi", "latin": "Gihigugma tika, Arushi" },
-  { "lang": "Hiligaynon", "text": "Palangga ta ka, Arushi", "latin": "Palangga ta ka, Arushi" },
-  { "lang": "Ilocano", "text": "Ay-ayatenka, Arushi", "latin": "Ay-ayatenka, Arushi" },
-  { "lang": "Waray", "text": "Hinigugma ko ikaw, Arushi", "latin": "Hinigugma ko ikaw, Arushi" },
-  { "lang": "Kapampangan", "text": "Kaluguran daka, Arushi", "latin": "Kaluguran daka, Arushi" },
-  { "lang": "Bikol", "text": "Namomotan ta ka, Arushi", "latin": "Namomotan ta ka, Arushi" },
-  { "lang": "Pangasinan", "text": "Inaro ta ka, Arushi", "latin": "Inaro ta ka, Arushi" },
-  { "lang": "Vietnamese", "text": "Anh yêu em, Arushi", "latin": "Anh yêu em, Arushi" },
-  { "lang": "Hmong", "text": "Kuv hlub koj, Arushi", "latin": "Kuv hlub koj, Arushi" },
-  { "lang": "Swahili", "text": "Nakupenda, Arushi", "latin": "Nakupenda, Arushi" },
-  { "lang": "Zulu", "text": "Ngiyakuthanda, Arushi", "latin": "Ngiyakuthanda, Arushi" },
-  { "lang": "Xhosa", "text": "Ndiyakuthanda, Arushi", "latin": "Ndiyakuthanda, Arushi" },
-  { "lang": "Afrikaans", "text": "Ek het jou lief, Arushi", "latin": "Ek het jou lief, Arushi" },
-  { "lang": "Yoruba", "text": "Mo nífẹ̀ẹ́ rẹ, Arushi", "latin": "Mo nífẹ̀ẹ́ rẹ, Arushi" },
-  { "lang": "Igbo", "text": "A hụrụ m gị n'anya, Arushi", "latin": "A hụrụ m gị n'anya, Arushi" },
-  { "lang": "Hausa", "text": "Ina son ki, Arushi", "latin": "Ina son ki, Arushi" },
-  { "lang": "Somali", "text": "Waan ku jeclahay, Arushi", "latin": "Waan ku jeclahay, Arushi" },
-  { "lang": "Oromo", "text": "Sin jaalladha, Arushi", "latin": "Sin jaalladha, Arushi" },
-  { "lang": "Malagasy", "text": "Tiako ianao, Arushi", "latin": "Tiako ianao, Arushi" },
-  { "lang": "Shona", "text": "Ndinokuda, Arushi", "latin": "Ndinokuda, Arushi" },
-  { "lang": "Ndebele", "text": "Ngiyakuthanda, Arushi", "latin": "Ngiyakuthanda, Arushi" },
-  { "lang": "Kinyarwanda", "text": "Ndagukunda, Arushi", "latin": "Ndagukunda, Arushi" },
-  { "lang": "Kirundi", "text": "Ndagukunda, Arushi", "latin": "Ndagukunda, Arushi" },
-  { "lang": "Luganda", "text": "Nkwagala, Arushi", "latin": "Nkwagala, Arushi" },
-  { "lang": "Chichewa", "text": "Ndimakukonda, Arushi", "latin": "Ndimakukonda, Arushi" },
-  { "lang": "Bemba", "text": "Nalikutemwa, Arushi", "latin": "Nalikutemwa, Arushi" },
-  { "lang": "Lingala", "text": "Nalingi yo, Arushi", "latin": "Nalingi yo, Arushi" },
-  { "lang": "Kikongo", "text": "Mono ke zola nge, Arushi", "latin": "Mono ke zola nge, Arushi" },
-  { "lang": "Tswana", "text": "Ke a go rata, Arushi", "latin": "Ke a go rata, Arushi" },
-  { "lang": "Sesotho", "text": "Ke a u rata, Arushi", "latin": "Ke a u rata, Arushi" },
-  { "lang": "Sepedi", "text": "Ke a go rata, Arushi", "latin": "Ke a go rata, Arushi" },
-  { "lang": "Tsonga", "text": "Ndza ku rhandza, Arushi", "latin": "Ndza ku rhandza, Arushi" },
-  { "lang": "Swati", "text": "Ngiyakutsandza, Arushi", "latin": "Ngiyakutsandza, Arushi" },
-  { "lang": "Venda", "text": "Ndi a ni funa, Arushi", "latin": "Ndi a ni funa, Arushi" },
-  { "lang": "Twi (Akan)", "text": "Me dɔ wo, Arushi", "latin": "Me dɔ wo, Arushi" },
-  { "lang": "Ewe", "text": "Melɔ̃ wò, Arushi", "latin": "Melɔ̃ wò, Arushi" },
-  { "lang": "Wolof", "text": "Nob naa la, Arushi", "latin": "Nob naa la, Arushi" },
-  { "lang": "Fula (Pulaar)", "text": "Miɗo yiɗi ma, Arushi", "latin": "Miɗo yiɗi ma, Arushi" },
-  { "lang": "Bambara", "text": "N b'i fɛ, Arushi", "latin": "N b'i fɛ, Arushi" },
-  { "lang": "Luo", "text": "Aheri, Arushi", "latin": "Aheri, Arushi" },
-  { "lang": "Kikuyu", "text": "Nĩngwendete, Arushi", "latin": "Nĩngwendete, Arushi" },
-  { "lang": "Hawaiian", "text": "Aloha au iā ʻoe, Arushi", "latin": "Aloha au iā ʻoe, Arushi" },
-  { "lang": "Māori", "text": "Aroha ahau ki a koe, Arushi", "latin": "Aroha ahau ki a koe, Arushi" },
-  { "lang": "Samoan", "text": "Ou te alofa ia te oe, Arushi", "latin": "Ou te alofa ia te oe, Arushi" },
-  { "lang": "Tongan", "text": "ʻOfa atu, Arushi", "latin": "ʻOfa atu, Arushi" },
-  { "lang": "Tahitian", "text": "Ua here vau ia oe, Arushi", "latin": "Ua here vau ia oe, Arushi" },
-  { "lang": "Fijian", "text": "Au domoni iko, Arushi", "latin": "Au domoni iko, Arushi" },
-  { "lang": "Chamorro", "text": "Hu guaiya hao, Arushi", "latin": "Hu guaiya hao, Arushi" },
-  { "lang": "Bislama", "text": "Mi lavem yu, Arushi", "latin": "Mi lavem yu, Arushi" },
-  { "lang": "Tok Pisin", "text": "Mi laikim yu, Arushi", "latin": "Mi laikim yu, Arushi" },
-  { "lang": "Guarani", "text": "Rohayhu, Arushi", "latin": "Rohayhu, Arushi" },
-  { "lang": "Quechua", "text": "Kuyayki, Arushi", "latin": "Kuyayki, Arushi" },
-  { "lang": "Aymara", "text": "Munsmawa, Arushi", "latin": "Munsmawa, Arushi" },
-  { "lang": "Nahuatl", "text": "Nimitznehqui, Arushi", "latin": "Nimitznehqui, Arushi" },
-  { "lang": "Yucatec Maya", "text": "In yaakumech, Arushi", "latin": "In yaakumech, Arushi" },
-  { "lang": "Navajo", "text": "Ayóóʼánííníshní, Arushi", "latin": "Ayóóʼánííníshní, Arushi" },
-  { "lang": "Haitian Creole", "text": "Mwen renmen ou, Arushi", "latin": "Mwen renmen ou, Arushi" },
-  { "lang": "Papiamento", "text": "Mi stima bo, Arushi", "latin": "Mi stima bo, Arushi" },
-  { "lang": "Jamaican Patois", "text": "Mi love yuh, Arushi", "latin": "Mi love yuh, Arushi" },
-  { "lang": "Esperanto", "text": "Mi amas vin, Arushi", "latin": "Mi amas vin, Arushi" },
-  { "lang": "Interlingua", "text": "Io te ama, Arushi", "latin": "Io te ama, Arushi" },
-  { "lang": "Ido", "text": "Me amas tu, Arushi", "latin": "Me amas tu, Arushi" },
-  { "lang": "Toki Pona", "text": "mi olin e sina, Arushi", "latin": "mi olin e sina, Arushi" }
+  {
+    "lang": "English",
+    "text": "I love you",
+    "latin": "I love you"
+  },
+  {
+    "lang": "Hindi",
+    "text": "मैं तुमसे प्यार करता हूँ",
+    "latin": "Main tumse pyaar karta hoon"
+  },
+  {
+    "lang": "Rajasthani (Dhundhari - Jaipur)",
+    "text": "म्हूँ थार सूं घणो प्यार करूँ छूँ",
+    "latin": "Mhun thar su ghano pyaar karun chhun"
+  },
+  {
+    "lang": "Rajasthani (Marwari)",
+    "text": "म्हूँ थानै घणो प्यार करूँ हूँ",
+    "latin": "Mhun thane ghano pyaar karun hun"
+  },
+  {
+    "lang": "Rajasthani (Mewari)",
+    "text": "म्हूँ थार सूं प्रेम करूँ छूँ",
+    "latin": "Mhun thar su prem karun chhun"
+  },
+  {
+    "lang": "Rajasthani (Shekhawati)",
+    "text": "म्हूँ थार सूं घणो प्यार करूँ सूं",
+    "latin": "Mhun thar su ghano pyaar karun sun"
+  },
+  {
+    "lang": "Haryanvi",
+    "text": "मैं तन्ने घणा प्यार करूँ सूं",
+    "latin": "Main tanne ghana pyaar karun sun"
+  },
+  {
+    "lang": "Punjabi",
+    "text": "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+    "latin": "Main tainu pyaar karda haan"
+  },
+  {
+    "lang": "Punjabi (Shahmukhi)",
+    "text": "میں تینوں پیار کردا ہاں",
+    "latin": "Main tainu pyaar karda haan"
+  },
+  {
+    "lang": "Urdu",
+    "text": "میں تم سے پیار کرتا ہوں",
+    "latin": "Main tum se pyaar karta hoon"
+  },
+  {
+    "lang": "Bengali",
+    "text": "আমি তোমায় ভালোবাসি",
+    "latin": "Ami tomay bhalobashi"
+  },
+  {
+    "lang": "Tamil",
+    "text": "நான் உன்னை காதலிக்கிறேன்",
+    "latin": "Naan unnai kaadhalikkiren"
+  },
+  {
+    "lang": "Telugu",
+    "text": "నేను నిన్ను ప్రేమిస్తున్నాను",
+    "latin": "Nenu ninnu premistunnanu"
+  },
+  {
+    "lang": "Marathi",
+    "text": "माझं तुझ्यावर प्रेम आहे",
+    "latin": "Majha tujhyavar prem aahe"
+  },
+  {
+    "lang": "Gujarati",
+    "text": "હું તને પ્રેમ કરું છું",
+    "latin": "Hu tane prem karu chu"
+  },
+  {
+    "lang": "Kannada",
+    "text": "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+    "latin": "Naanu ninnannu preetisuttene"
+  },
+  {
+    "lang": "Malayalam",
+    "text": "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+    "latin": "Njaan ninne snehikkunnu"
+  },
+  {
+    "lang": "Odia",
+    "text": "ମୁଁ ତୁମକୁ ଭଲ ପାଏ",
+    "latin": "Mu tumaku bhala pae"
+  },
+  {
+    "lang": "Assamese",
+    "text": "মই তোমাক ভাল পাওঁ",
+    "latin": "Moi tomak bhal pao"
+  },
+  {
+    "lang": "Nepali",
+    "text": "म तिमीलाई माया गर्छु",
+    "latin": "Ma timilai maya garchhu"
+  },
+  {
+    "lang": "Bhojpuri",
+    "text": "हम तोहरा से प्यार करेनी",
+    "latin": "Ham tohra se pyaar kareni"
+  },
+  {
+    "lang": "Maithili",
+    "text": "हम अहाँ सँ प्रेम करैत छी",
+    "latin": "Ham ahan san prem karait chhi"
+  },
+  {
+    "lang": "Sindhi",
+    "text": "مان توهان سان پيار ڪندو آهيان، آروشي",
+    "latin": "Maan tawhan saan pyaar kando aahyan"
+  },
+  {
+    "lang": "Konkani",
+    "text": "हांव तुजेर मोग करतां",
+    "latin": "Hanv tujer mog kartam"
+  },
+  {
+    "lang": "Sanskrit",
+    "text": "अहं त्वयि स्निह्यामि",
+    "latin": "Aham tvayi snihyami"
+  },
+  {
+    "lang": "Dogri",
+    "text": "मैं तुंदा प्यार करदां",
+    "latin": "Main tunda pyaar kardan"
+  },
+  {
+    "lang": "Awadhi",
+    "text": "हम तोहसे प्यार करित हन",
+    "latin": "Ham tohse pyaar karit han"
+  },
+  {
+    "lang": "Braj Bhasha",
+    "text": "हौं तुमसों प्यार करत हौं",
+    "latin": "Haun tumson pyaar karat haun"
+  },
+  {
+    "lang": "Bundeli",
+    "text": "मैं तुमसे प्यार करत हों",
+    "latin": "Main tumse pyaar karat hon"
+  },
+  {
+    "lang": "Chhattisgarhi",
+    "text": "मैं तोला मया करथंव",
+    "latin": "Main tola maya karthanv"
+  },
+  {
+    "lang": "Garhwali",
+    "text": "मैं त्वेसे माया करदू",
+    "latin": "Main twese maya kardu"
+  },
+  {
+    "lang": "Kumaoni",
+    "text": "मैं त्वेके प्यार करनूं",
+    "latin": "Main tweke pyaar karnu"
+  },
+  {
+    "lang": "Magahi",
+    "text": "हम तोरा से प्यार कर हियौ",
+    "latin": "Ham tora se pyaar kar hiyau"
+  },
+  {
+    "lang": "Tulu",
+    "text": "ಯಾನ್ ನಿನ್ನನ್ ಪ್ರೀತಿ ಮಲ್ಪುವೆ",
+    "latin": "Yaan ninnan preeti malpuve"
+  },
+  {
+    "lang": "French",
+    "text": "Je t'aime",
+    "latin": "Je t'aime"
+  },
+  {
+    "lang": "Spanish",
+    "text": "Te amo",
+    "latin": "Te amo"
+  },
+  {
+    "lang": "Italian",
+    "text": "Ti amo",
+    "latin": "Ti amo"
+  },
+  {
+    "lang": "Portuguese",
+    "text": "Eu te amo",
+    "latin": "Eu te amo"
+  },
+  {
+    "lang": "German",
+    "text": "Ich liebe dich",
+    "latin": "Ich liebe dich"
+  },
+  {
+    "lang": "Dutch",
+    "text": "Ik hou van jou",
+    "latin": "Ik hou van jou"
+  },
+  {
+    "lang": "Flemish",
+    "text": "Ik zie u graag",
+    "latin": "Ik zie u graag"
+  },
+  {
+    "lang": "Swedish",
+    "text": "Jag älskar dig",
+    "latin": "Jag älskar dig"
+  },
+  {
+    "lang": "Norwegian (Bokmål)",
+    "text": "Jeg elsker deg",
+    "latin": "Jeg elsker deg"
+  },
+  {
+    "lang": "Norwegian (Nynorsk)",
+    "text": "Eg elskar deg",
+    "latin": "Eg elskar deg"
+  },
+  {
+    "lang": "Danish",
+    "text": "Jeg elsker dig",
+    "latin": "Jeg elsker dig"
+  },
+  {
+    "lang": "Finnish",
+    "text": "Minä rakastan sinua",
+    "latin": "Minä rakastan sinua"
+  },
+  {
+    "lang": "Icelandic",
+    "text": "Ég elska þig",
+    "latin": "Ég elska þig"
+  },
+  {
+    "lang": "Faroese",
+    "text": "Eg elski teg",
+    "latin": "Eg elski teg"
+  },
+  {
+    "lang": "Irish",
+    "text": "Tá grá agam duit",
+    "latin": "Tá grá agam duit"
+  },
+  {
+    "lang": "Welsh",
+    "text": "Rwy'n dy garu di",
+    "latin": "Rwy'n dy garu di"
+  },
+  {
+    "lang": "Scottish Gaelic",
+    "text": "Tha gaol agam ort",
+    "latin": "Tha gaol agam ort"
+  },
+  {
+    "lang": "Scots",
+    "text": "A loe ye",
+    "latin": "A loe ye"
+  },
+  {
+    "lang": "Manx",
+    "text": "Ta graih aym ort",
+    "latin": "Ta graih aym ort"
+  },
+  {
+    "lang": "Breton",
+    "text": "Da garout a ran",
+    "latin": "Da garout a ran"
+  },
+  {
+    "lang": "Cornish",
+    "text": "My a'th kar",
+    "latin": "My a'th kar"
+  },
+  {
+    "lang": "Latin",
+    "text": "Te amo",
+    "latin": "Te amo"
+  },
+  {
+    "lang": "Catalan",
+    "text": "T'estimo",
+    "latin": "T'estimo"
+  },
+  {
+    "lang": "Valencian",
+    "text": "T'estime",
+    "latin": "T'estime"
+  },
+  {
+    "lang": "Galician",
+    "text": "Ámote",
+    "latin": "Ámote"
+  },
+  {
+    "lang": "Asturian",
+    "text": "Quiérote",
+    "latin": "Quiérote"
+  },
+  {
+    "lang": "Aragonese",
+    "text": "T'estimo",
+    "latin": "T'estimo"
+  },
+  {
+    "lang": "Basque",
+    "text": "Maite zaitut",
+    "latin": "Maite zaitut"
+  },
+  {
+    "lang": "Occitan",
+    "text": "T'aimi",
+    "latin": "T'aimi"
+  },
+  {
+    "lang": "Corsican",
+    "text": "Ti tengu caru",
+    "latin": "Ti tengu caru"
+  },
+  {
+    "lang": "Sardinian",
+    "text": "T'amo",
+    "latin": "T'amo"
+  },
+  {
+    "lang": "Sicilian",
+    "text": "Ti vogghiu beni",
+    "latin": "Ti vogghiu beni"
+  },
+  {
+    "lang": "Neapolitan",
+    "text": "Te voglio bene assaje",
+    "latin": "Te voglio bene assaje"
+  },
+  {
+    "lang": "Venetian",
+    "text": "Te vojo ben",
+    "latin": "Te vojo ben"
+  },
+  {
+    "lang": "Lombard",
+    "text": "Te voeuri ben",
+    "latin": "Te voeuri ben"
+  },
+  {
+    "lang": "Piedmontese",
+    "text": "It veuj bin",
+    "latin": "It veuj bin"
+  },
+  {
+    "lang": "Friulian",
+    "text": "Ti vuei ben",
+    "latin": "Ti vuei ben"
+  },
+  {
+    "lang": "Maltese",
+    "text": "Inħobbok",
+    "latin": "Inħobbok"
+  },
+  {
+    "lang": "Romanian",
+    "text": "Te iubesc",
+    "latin": "Te iubesc"
+  },
+  {
+    "lang": "Aromanian",
+    "text": "Ti voi",
+    "latin": "Ti voi"
+  },
+  {
+    "lang": "Polish",
+    "text": "Kocham cię",
+    "latin": "Kocham cię"
+  },
+  {
+    "lang": "Kashubian",
+    "text": "Jô ce kochóm",
+    "latin": "Jô ce kochóm"
+  },
+  {
+    "lang": "Silesian",
+    "text": "Przaja ci",
+    "latin": "Przaja ci"
+  },
+  {
+    "lang": "Czech",
+    "text": "Miluji tě",
+    "latin": "Miluji tě"
+  },
+  {
+    "lang": "Slovak",
+    "text": "Ľúbim ťa",
+    "latin": "Ľúbim ťa"
+  },
+  {
+    "lang": "Upper Sorbian",
+    "text": "Mam ći rady",
+    "latin": "Mam ći rady"
+  },
+  {
+    "lang": "Hungarian",
+    "text": "Szeretlek",
+    "latin": "Szeretlek"
+  },
+  {
+    "lang": "Croatian",
+    "text": "Volim te",
+    "latin": "Volim te"
+  },
+  {
+    "lang": "Bosnian",
+    "text": "Volim te",
+    "latin": "Volim te"
+  },
+  {
+    "lang": "Montenegrin",
+    "text": "Volim te",
+    "latin": "Volim te"
+  },
+  {
+    "lang": "Slovenian",
+    "text": "Ljubim te",
+    "latin": "Ljubim te"
+  },
+  {
+    "lang": "Estonian",
+    "text": "Ma armastan sind",
+    "latin": "Ma armastan sind"
+  },
+  {
+    "lang": "Võro",
+    "text": "Ma armasta sinnu",
+    "latin": "Ma armasta sinnu"
+  },
+  {
+    "lang": "Latvian",
+    "text": "Es tevi mīlu",
+    "latin": "Es tevi mīlu"
+  },
+  {
+    "lang": "Lithuanian",
+    "text": "Aš tave myliu",
+    "latin": "Aš tave myliu"
+  },
+  {
+    "lang": "Albanian",
+    "text": "Të dua",
+    "latin": "Të dua"
+  },
+  {
+    "lang": "Turkish",
+    "text": "Seni seviyorum",
+    "latin": "Seni seviyorum"
+  },
+  {
+    "lang": "Azerbaijani",
+    "text": "Mən səni sevirəm",
+    "latin": "Mən səni sevirəm"
+  },
+  {
+    "lang": "Gagauz",
+    "text": "Bän seni severim",
+    "latin": "Bän seni severim"
+  },
+  {
+    "lang": "Turkmen",
+    "text": "Men seni söýýärin",
+    "latin": "Men seni söýýärin"
+  },
+  {
+    "lang": "Uzbek",
+    "text": "Men seni sevaman",
+    "latin": "Men seni sevaman"
+  },
+  {
+    "lang": "Karakalpak",
+    "text": "Men seni jaqsı kóremen",
+    "latin": "Men seni jaqsı kóremen"
+  },
+  {
+    "lang": "Crimean Tatar",
+    "text": "Men seni sevem",
+    "latin": "Men seni sevem"
+  },
+  {
+    "lang": "Luxembourgish",
+    "text": "Ech hunn dech gär",
+    "latin": "Ech hunn dech gär"
+  },
+  {
+    "lang": "West Frisian",
+    "text": "Ik hâld fan dy",
+    "latin": "Ik hâld fan dy"
+  },
+  {
+    "lang": "North Frisian",
+    "text": "Ik hääw de lief",
+    "latin": "Ik hääw de lief"
+  },
+  {
+    "lang": "Low German",
+    "text": "Ik heff di leev",
+    "latin": "Ik heff di leev"
+  },
+  {
+    "lang": "Swiss German",
+    "text": "Ich ha di gärn",
+    "latin": "Ich ha di gärn"
+  },
+  {
+    "lang": "Bavarian",
+    "text": "I hob di liab",
+    "latin": "I hob di liab"
+  },
+  {
+    "lang": "Romansh",
+    "text": "Jau hai gugent tai",
+    "latin": "Jau hai gugent tai"
+  },
+  {
+    "lang": "Walloon",
+    "text": "Dji t' voe voltî",
+    "latin": "Dji t' voe voltî"
+  },
+  {
+    "lang": "Mirandese",
+    "text": "You te amo",
+    "latin": "You te amo"
+  },
+  {
+    "lang": "Greenlandic",
+    "text": "Asavakkit",
+    "latin": "Asavakkit"
+  },
+  {
+    "lang": "Northern Sámi",
+    "text": "Mun ráhkistan du",
+    "latin": "Mun ráhkistan du"
+  },
+  {
+    "lang": "Russian",
+    "text": "Я люблю тебя",
+    "latin": "Ya lyublyu tebya"
+  },
+  {
+    "lang": "Ukrainian",
+    "text": "Я кохаю тебе",
+    "latin": "Ya kokhayu tebe"
+  },
+  {
+    "lang": "Belarusian",
+    "text": "Я кахаю цябе",
+    "latin": "Ya kakhayu tsyabe"
+  },
+  {
+    "lang": "Rusyn",
+    "text": "Я тя люблю",
+    "latin": "Ya tya lyublyu"
+  },
+  {
+    "lang": "Bulgarian",
+    "text": "Обичам те",
+    "latin": "Obicham te"
+  },
+  {
+    "lang": "Serbian",
+    "text": "Волим те",
+    "latin": "Volim te"
+  },
+  {
+    "lang": "Macedonian",
+    "text": "Те сакам",
+    "latin": "Te sakam"
+  },
+  {
+    "lang": "Kazakh",
+    "text": "Мен сені жақсы көремін",
+    "latin": "Men seni zhaqsy köremin"
+  },
+  {
+    "lang": "Kyrgyz",
+    "text": "Мен сени сүйөм",
+    "latin": "Men seni süyöm"
+  },
+  {
+    "lang": "Mongolian",
+    "text": "Би чамд хайртай",
+    "latin": "Bi chamd khairtai"
+  },
+  {
+    "lang": "Buryat",
+    "text": "Би шамда дуратайб",
+    "latin": "Bi shamda durataib"
+  },
+  {
+    "lang": "Kalmyk",
+    "text": "Би чамд дуртав",
+    "latin": "Bi chamd durtav"
+  },
+  {
+    "lang": "Tajik",
+    "text": "Ман туро дӯст медорам",
+    "latin": "Man turo dūst medoram"
+  },
+  {
+    "lang": "Tatar",
+    "text": "Мин сине яратам",
+    "latin": "Min sine yaratam"
+  },
+  {
+    "lang": "Bashkir",
+    "text": "Мин һине яратам",
+    "latin": "Min hine yaratam"
+  },
+  {
+    "lang": "Chuvash",
+    "text": "Эп сана юрататăп",
+    "latin": "Ep sana yuratatăp"
+  },
+  {
+    "lang": "Yakut (Sakha)",
+    "text": "Мин эйигин таптыыбын",
+    "latin": "Min eyigin taptyybyn"
+  },
+  {
+    "lang": "Tuvan",
+    "text": "Мен сеңээ ынак мен",
+    "latin": "Men sengee ynak men"
+  },
+  {
+    "lang": "Chechen",
+    "text": "Суна хьо дукха еза",
+    "latin": "Suna ho dukkha yeza"
+  },
+  {
+    "lang": "Udmurt",
+    "text": "Мон тонэ яратӥсько",
+    "latin": "Mon tone yaratisko"
+  },
+  {
+    "lang": "Komi",
+    "text": "Ме тэнӧ радейта",
+    "latin": "Me tenö radeita"
+  },
+  {
+    "lang": "Mari",
+    "text": "Мый тыйым йӧратем",
+    "latin": "Myy tyyym yöratem"
+  },
+  {
+    "lang": "Ossetian",
+    "text": "Æз дæ уарзын",
+    "latin": "Äz dä uarzyn"
+  },
+  {
+    "lang": "Abkhaz",
+    "text": "Сара бзиа бзбоит",
+    "latin": "Sara bzia bzboit"
+  },
+  {
+    "lang": "Greek",
+    "text": "Σ' αγαπώ",
+    "latin": "S' agapó"
+  },
+  {
+    "lang": "Ancient Greek",
+    "text": "Ἀγαπῶ σε",
+    "latin": "Agapō se"
+  },
+  {
+    "lang": "Arabic",
+    "text": "أحبكِ",
+    "latin": "Uhibbuki"
+  },
+  {
+    "lang": "Egyptian Arabic",
+    "text": "بحبك",
+    "latin": "Bahebbik"
+  },
+  {
+    "lang": "Levantine Arabic",
+    "text": "بحبّك",
+    "latin": "Bhebbik"
+  },
+  {
+    "lang": "Moroccan Arabic",
+    "text": "كنبغيك",
+    "latin": "Kanbghik"
+  },
+  {
+    "lang": "Persian (Farsi)",
+    "text": "دوستت دارم",
+    "latin": "Dooset daram"
+  },
+  {
+    "lang": "Dari",
+    "text": "دوستت دارم",
+    "latin": "Doostet daram"
+  },
+  {
+    "lang": "Pashto",
+    "text": "زه تا سره مینه لرم",
+    "latin": "Za ta sara meena laram"
+  },
+  {
+    "lang": "Kurdish (Sorani)",
+    "text": "خۆشم دەوێیت",
+    "latin": "Khoshm daweit"
+  },
+  {
+    "lang": "Kurdish (Kurmanji)",
+    "text": "Ez ji te hez dikim",
+    "latin": "Ez ji te hez dikim"
+  },
+  {
+    "lang": "Balochi",
+    "text": "من ترا دوست داراں",
+    "latin": "Man tara dost daran"
+  },
+  {
+    "lang": "Uyghur",
+    "text": "مەن سىزنى ياخشى كۆرىمەن",
+    "latin": "Men sizni yaxshi körimen"
+  },
+  {
+    "lang": "Hebrew",
+    "text": "אני אוהב אותך",
+    "latin": "Ani ohev otakh"
+  },
+  {
+    "lang": "Yiddish",
+    "text": "איך האָב דיך ליב",
+    "latin": "Ikh hob dikh lib"
+  },
+  {
+    "lang": "Ladino",
+    "text": "Te kero muncho",
+    "latin": "Te kero muncho"
+  },
+  {
+    "lang": "Thai",
+    "text": "ผมรักคุณ",
+    "latin": "Phom rak khun"
+  },
+  {
+    "lang": "Isan (Northeastern Thai)",
+    "text": "ข่อยฮักเจ้า",
+    "latin": "Khoi hak chao"
+  },
+  {
+    "lang": "Chinese (Simplified)",
+    "text": "我爱你",
+    "latin": "Wǒ ài nǐ"
+  },
+  {
+    "lang": "Cantonese",
+    "text": "我爱你",
+    "latin": "Ngóh oi néih"
+  },
+  {
+    "lang": "Hokkien (Taiwanese Romanized)",
+    "text": "Góa ài lí",
+    "latin": "Góa ài lí"
+  },
+  {
+    "lang": "Japanese",
+    "text": "愛してる",
+    "latin": "Aishiteru"
+  },
+  {
+    "lang": "Okinawan",
+    "text": "かなさんどー",
+    "latin": "Kanasando"
+  },
+  {
+    "lang": "Korean",
+    "text": "사랑해",
+    "latin": "Saranghae"
+  },
+  {
+    "lang": "Indonesian",
+    "text": "Aku cinta kamu",
+    "latin": "Aku cinta kamu"
+  },
+  {
+    "lang": "Malay",
+    "text": "Saya cinta padamu",
+    "latin": "Saya cinta padamu"
+  },
+  {
+    "lang": "Javanese",
+    "text": "Aku tresna marang sliramu",
+    "latin": "Aku tresna marang sliramu"
+  },
+  {
+    "lang": "Sundanese",
+    "text": "Abdi bogoh ka anjeun",
+    "latin": "Abdi bogoh ka anjeun"
+  },
+  {
+    "lang": "Balinese",
+    "text": "Tiang tresna kapining ragane",
+    "latin": "Tiang tresna kapining ragane"
+  },
+  {
+    "lang": "Minangkabau",
+    "text": "Denai cinto ka angku",
+    "latin": "Denai cinto ka angku"
+  },
+  {
+    "lang": "Acehnese",
+    "text": "Lon gaseh keu gata",
+    "latin": "Lon gaseh keu gata"
+  },
+  {
+    "lang": "Tetum",
+    "text": "Ha'u hadomi ó",
+    "latin": "Ha'u hadomi ó"
+  },
+  {
+    "lang": "Tagalog (Filipino)",
+    "text": "Mahal kita",
+    "latin": "Mahal kita"
+  },
+  {
+    "lang": "Cebuano",
+    "text": "Gihigugma tika",
+    "latin": "Gihigugma tika"
+  },
+  {
+    "lang": "Hiligaynon",
+    "text": "Palangga ta ka",
+    "latin": "Palangga ta ka"
+  },
+  {
+    "lang": "Ilocano",
+    "text": "Ay-ayatenka",
+    "latin": "Ay-ayatenka"
+  },
+  {
+    "lang": "Waray",
+    "text": "Hinigugma ko ikaw",
+    "latin": "Hinigugma ko ikaw"
+  },
+  {
+    "lang": "Kapampangan",
+    "text": "Kaluguran daka",
+    "latin": "Kaluguran daka"
+  },
+  {
+    "lang": "Bikol",
+    "text": "Namomotan ta ka",
+    "latin": "Namomotan ta ka"
+  },
+  {
+    "lang": "Pangasinan",
+    "text": "Inaro ta ka",
+    "latin": "Inaro ta ka"
+  },
+  {
+    "lang": "Vietnamese",
+    "text": "Anh yêu em",
+    "latin": "Anh yêu em"
+  },
+  {
+    "lang": "Hmong",
+    "text": "Kuv hlub koj",
+    "latin": "Kuv hlub koj"
+  },
+  {
+    "lang": "Swahili",
+    "text": "Nakupenda",
+    "latin": "Nakupenda"
+  },
+  {
+    "lang": "Zulu",
+    "text": "Ngiyakuthanda",
+    "latin": "Ngiyakuthanda"
+  },
+  {
+    "lang": "Xhosa",
+    "text": "Ndiyakuthanda",
+    "latin": "Ndiyakuthanda"
+  },
+  {
+    "lang": "Afrikaans",
+    "text": "Ek het jou lief",
+    "latin": "Ek het jou lief"
+  },
+  {
+    "lang": "Yoruba",
+    "text": "Mo nífẹ̀ẹ́ rẹ",
+    "latin": "Mo nífẹ̀ẹ́ rẹ"
+  },
+  {
+    "lang": "Igbo",
+    "text": "A hụrụ m gị n'anya",
+    "latin": "A hụrụ m gị n'anya"
+  },
+  {
+    "lang": "Hausa",
+    "text": "Ina son ki",
+    "latin": "Ina son ki"
+  },
+  {
+    "lang": "Somali",
+    "text": "Waan ku jeclahay",
+    "latin": "Waan ku jeclahay"
+  },
+  {
+    "lang": "Oromo",
+    "text": "Sin jaalladha",
+    "latin": "Sin jaalladha"
+  },
+  {
+    "lang": "Malagasy",
+    "text": "Tiako ianao",
+    "latin": "Tiako ianao"
+  },
+  {
+    "lang": "Shona",
+    "text": "Ndinokuda",
+    "latin": "Ndinokuda"
+  },
+  {
+    "lang": "Ndebele",
+    "text": "Ngiyakuthanda",
+    "latin": "Ngiyakuthanda"
+  },
+  {
+    "lang": "Kinyarwanda",
+    "text": "Ndagukunda",
+    "latin": "Ndagukunda"
+  },
+  {
+    "lang": "Kirundi",
+    "text": "Ndagukunda",
+    "latin": "Ndagukunda"
+  },
+  {
+    "lang": "Luganda",
+    "text": "Nkwagala",
+    "latin": "Nkwagala"
+  },
+  {
+    "lang": "Chichewa",
+    "text": "Ndimakukonda",
+    "latin": "Ndimakukonda"
+  },
+  {
+    "lang": "Bemba",
+    "text": "Nalikutemwa",
+    "latin": "Nalikutemwa"
+  },
+  {
+    "lang": "Lingala",
+    "text": "Nalingi yo",
+    "latin": "Nalingi yo"
+  },
+  {
+    "lang": "Kikongo",
+    "text": "Mono ke zola nge",
+    "latin": "Mono ke zola nge"
+  },
+  {
+    "lang": "Tswana",
+    "text": "Ke a go rata",
+    "latin": "Ke a go rata"
+  },
+  {
+    "lang": "Sesotho",
+    "text": "Ke a u rata",
+    "latin": "Ke a u rata"
+  },
+  {
+    "lang": "Sepedi",
+    "text": "Ke a go rata",
+    "latin": "Ke a go rata"
+  },
+  {
+    "lang": "Tsonga",
+    "text": "Ndza ku rhandza",
+    "latin": "Ndza ku rhandza"
+  },
+  {
+    "lang": "Swati",
+    "text": "Ngiyakutsandza",
+    "latin": "Ngiyakutsandza"
+  },
+  {
+    "lang": "Venda",
+    "text": "Ndi a ni funa",
+    "latin": "Ndi a ni funa"
+  },
+  {
+    "lang": "Twi (Akan)",
+    "text": "Me dɔ wo",
+    "latin": "Me dɔ wo"
+  },
+  {
+    "lang": "Ewe",
+    "text": "Melɔ̃ wò",
+    "latin": "Melɔ̃ wò"
+  },
+  {
+    "lang": "Wolof",
+    "text": "Nob naa la",
+    "latin": "Nob naa la"
+  },
+  {
+    "lang": "Fula (Pulaar)",
+    "text": "Miɗo yiɗi ma",
+    "latin": "Miɗo yiɗi ma"
+  },
+  {
+    "lang": "Bambara",
+    "text": "N b'i fɛ",
+    "latin": "N b'i fɛ"
+  },
+  {
+    "lang": "Luo",
+    "text": "Aheri",
+    "latin": "Aheri"
+  },
+  {
+    "lang": "Kikuyu",
+    "text": "Nĩngwendete",
+    "latin": "Nĩngwendete"
+  },
+  {
+    "lang": "Hawaiian",
+    "text": "Aloha au iā ʻoe",
+    "latin": "Aloha au iā ʻoe"
+  },
+  {
+    "lang": "Māori",
+    "text": "Aroha ahau ki a koe",
+    "latin": "Aroha ahau ki a koe"
+  },
+  {
+    "lang": "Samoan",
+    "text": "Ou te alofa ia te oe",
+    "latin": "Ou te alofa ia te oe"
+  },
+  {
+    "lang": "Tongan",
+    "text": "ʻOfa atu",
+    "latin": "ʻOfa atu"
+  },
+  {
+    "lang": "Tahitian",
+    "text": "Ua here vau ia oe",
+    "latin": "Ua here vau ia oe"
+  },
+  {
+    "lang": "Fijian",
+    "text": "Au domoni iko",
+    "latin": "Au domoni iko"
+  },
+  {
+    "lang": "Chamorro",
+    "text": "Hu guaiya hao",
+    "latin": "Hu guaiya hao"
+  },
+  {
+    "lang": "Bislama",
+    "text": "Mi lavem yu",
+    "latin": "Mi lavem yu"
+  },
+  {
+    "lang": "Tok Pisin",
+    "text": "Mi laikim yu",
+    "latin": "Mi laikim yu"
+  },
+  {
+    "lang": "Guarani",
+    "text": "Rohayhu",
+    "latin": "Rohayhu"
+  },
+  {
+    "lang": "Quechua",
+    "text": "Kuyayki",
+    "latin": "Kuyayki"
+  },
+  {
+    "lang": "Aymara",
+    "text": "Munsmawa",
+    "latin": "Munsmawa"
+  },
+  {
+    "lang": "Nahuatl",
+    "text": "Nimitznehqui",
+    "latin": "Nimitznehqui"
+  },
+  {
+    "lang": "Yucatec Maya",
+    "text": "In yaakumech",
+    "latin": "In yaakumech"
+  },
+  {
+    "lang": "Navajo",
+    "text": "Ayóóʼánííníshní",
+    "latin": "Ayóóʼánííníshní"
+  },
+  {
+    "lang": "Haitian Creole",
+    "text": "Mwen renmen ou",
+    "latin": "Mwen renmen ou"
+  },
+  {
+    "lang": "Papiamento",
+    "text": "Mi stima bo",
+    "latin": "Mi stima bo"
+  },
+  {
+    "lang": "Jamaican Patois",
+    "text": "Mi love yuh",
+    "latin": "Mi love yuh"
+  },
+  {
+    "lang": "Esperanto",
+    "text": "Mi amas vin",
+    "latin": "Mi amas vin"
+  },
+  {
+    "lang": "Interlingua",
+    "text": "Io te ama",
+    "latin": "Io te ama"
+  },
+  {
+    "lang": "Ido",
+    "text": "Me amas tu",
+    "latin": "Me amas tu"
+  },
+  {
+    "lang": "Toki Pona",
+    "text": "mi olin e sina",
+    "latin": "mi olin e sina"
+  }
 ]
